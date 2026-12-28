@@ -1,0 +1,1212 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>XOpsBench 全景架构与核心机制图解文档</title>
+  <style>
+:root {
+  --background: #0f172a;
+  --card: #1e293b;
+  --border: #334155;
+  --card-border: #334155;
+  --foreground: #f1f5f9;
+  --muted-foreground: #94a3b8;
+  --primary: #38bdf8;
+  --primary-foreground: #0f172a;
+  --success: #34d399;
+  --warning: #fbbf24;
+  --error: #f87171;
+}
+*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.sticky{position:sticky}.top-0{top:0px}.z-30{z-index:30}.m-0{margin:0px}.mx-auto{margin-left:auto;margin-right:auto}.mb-2{margin-bottom:0.5rem}.mt-0\.5{margin-top:0.125rem}.mt-1{margin-top:0.25rem}.mr-1{margin-right:0.25rem}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.w-full{width:100%}.max-w-5xl{max-width:64rem}.shrink-0{flex-shrink:0}.border-collapse{border-collapse:collapse}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.grid-cols-4{grid-template-columns:repeat(4, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.justify-items-center{justify-items:center}.gap-1{gap:0.25rem}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-2\.5{gap:0.625rem}.gap-3{gap:0.75rem}.gap-4{gap:1rem}.gap-6{gap:1.5rem}.space-y-1 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.25rem * var(--tw-space-y-reverse))}.space-y-1\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.375rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.375rem * var(--tw-space-y-reverse))}.space-y-10 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(2.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(2.5rem * var(--tw-space-y-reverse))}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.5rem * var(--tw-space-y-reverse))}.space-y-2\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.625rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.625rem * var(--tw-space-y-reverse))}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.75rem * var(--tw-space-y-reverse))}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.divide-y > :not([hidden]) ~ :not([hidden]){--tw-divide-y-reverse:0;border-top-width:calc(1px * calc(1 - var(--tw-divide-y-reverse)));border-bottom-width:calc(1px * var(--tw-divide-y-reverse))}.divide-\[var\(--card-border\)\] > :not([hidden]) ~ :not([hidden]){border-color:var(--card-border)}.overflow-x-auto{overflow-x:auto}.scroll-smooth{scroll-behavior:smooth}.whitespace-nowrap{white-space:nowrap}.rounded{border-radius:0.25rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-md{border-radius:0.375rem}.rounded-xl{border-radius:0.75rem}.rounded-l{border-top-left-radius:0.25rem;border-bottom-left-radius:0.25rem}.rounded-r{border-top-right-radius:0.25rem;border-bottom-right-radius:0.25rem}.border{border-width:1px}.border-2{border-width:2px}.border-b{border-bottom-width:1px}.border-t{border-top-width:1px}.border-dashed{border-style:dashed}.border-\[var\(--border\)\]{border-color:var(--border)}.border-\[var\(--card-border\)\]{border-color:var(--card-border)}.border-\[var\(--primary\)\]{border-color:var(--primary)}.border-\[var\(--success\)\]{border-color:var(--success)}.border-transparent{border-color:transparent}.border-\[var\(--error\)\]{border-color:var(--error)}.border-\[var\(--warning\)\]{border-color:var(--warning)}.bg-\[var\(--background\)\]{background-color:var(--background)}.bg-\[var\(--card\)\]{background-color:var(--card)}.p-0{padding:0px}.p-1\.5{padding:0.375rem}.p-2{padding:0.5rem}.p-2\.5{padding:0.625rem}.p-3{padding:0.75rem}.p-3\.5{padding:0.875rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-1{padding:0.25rem}.px-1{padding-left:0.25rem;padding-right:0.25rem}.px-1\.5{padding-left:0.375rem;padding-right:0.375rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-4{padding-left:1rem;padding-right:1rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}.pb-2{padding-bottom:0.5rem}.pt-0\.5{padding-top:0.125rem}.pt-1{padding-top:0.25rem}.pt-1\.5{padding-top:0.375rem}.pb-1{padding-bottom:0.25rem}.text-left{text-align:left}.text-center{text-align:center}.font-sans{font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji"}.font-mono{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace}.text-\[11px\]{font-size:11px}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.font-bold{font-weight:700}.font-medium{font-weight:500}.font-semibold{font-weight:600}.leading-relaxed{line-height:1.625}.leading-snug{line-height:1.375}.tracking-tight{letter-spacing:-0.025em}.text-\[var\(--foreground\)\]{color:var(--foreground)}.text-\[var\(--muted-foreground\)\]{color:var(--muted-foreground)}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.backdrop-blur{--tw-backdrop-blur:blur(8px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color, background-color, border-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.hover\:bg-\[var\(--card\)\]:hover{background-color:var(--card)}.hover\:text-\[var\(--foreground\)\]:hover{color:var(--foreground)}@media (min-width: 640px){.sm\:col-span-4{grid-column:span 4 / span 4}.sm\:col-span-5{grid-column:span 5 / span 5}.sm\:col-span-7{grid-column:span 7 / span 7}.sm\:col-span-8{grid-column:span 8 / span 8}.sm\:grid-cols-12{grid-template-columns:repeat(12, minmax(0, 1fr))}.sm\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.sm\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.sm\:grid-cols-5{grid-template-columns:repeat(5, minmax(0, 1fr))}.sm\:px-10{padding-left:2.5rem;padding-right:2.5rem}.sm\:text-2xl{font-size:1.5rem;line-height:2rem}}
+</style>
+  <script>
+    (function () {
+      const cs = getComputedStyle(document.documentElement);
+      const defaults = {
+        '--background': '#0f172a',
+        '--card': '#1e293b',
+        '--border': '#334155',
+        '--card-border': '#334155',
+        '--foreground': '#f1f5f9',
+        '--muted-foreground': '#94a3b8',
+        '--primary': '#38bdf8',
+        '--primary-foreground': '#0f172a',
+        '--success': '#34d399',
+        '--warning': '#fbbf24',
+        '--error': '#f87171'
+      };
+      for (const [k, v] of Object.entries(defaults)) {
+        if (!cs.getPropertyValue(k).trim()) {
+          document.documentElement.style.setProperty(k, v);
+        }
+      }
+    })();
+  </script>
+  <style>
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    .pill-active {
+      background: var(--primary) !important;
+      color: var(--primary-foreground) !important;
+      border-color: var(--primary) !important;
+      font-weight: 600;
+    }
+    .sub-active {
+      border-color: var(--primary) !important;
+      color: var(--primary) !important;
+      font-weight: 600;
+    }
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 9999px;
+      display: inline-block;
+      transition: all 0.25s ease;
+    }
+    .section-anchor {
+      scroll-margin-top: 64px;
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <!-- Sticky Top Navigation -->
+  <header class="sticky top-0 z-30 border-b border-[var(--border)] bg-[var(--background)]/95 backdrop-blur">
+    <div class="max-w-5xl mx-auto px-4 py-2.5 flex items-center justify-between gap-3">
+      <div class="font-bold text-sm tracking-tight shrink-0">XOpsBench 架构与实验指南</div>
+      <nav class="flex items-center gap-1.5 overflow-x-auto whitespace-nowrap text-xs text-[var(--muted-foreground)]">
+        <a href="#sec-0" class="px-2 py-1 rounded hover:bg-[var(--card)] hover:text-[var(--foreground)]">导读与术语</a>
+        <a href="#sec-1" class="px-2 py-1 rounded hover:bg-[var(--card)] hover:text-[var(--foreground)]">1. 四层架构</a>
+        <a href="#sec-2" class="px-2 py-1 rounded hover:bg-[var(--card)] hover:text-[var(--foreground)]">2. 单机 Clos 网络</a>
+        <a href="#sec-3" class="px-2 py-1 rounded hover:bg-[var(--card)] hover:text-[var(--foreground)]">3. 64 个 Rank 示意</a>
+        <a href="#sec-4" class="px-2 py-1 rounded hover:bg-[var(--card)] hover:text-[var(--foreground)]">4. 保真度分配</a>
+        <a href="#sec-5" class="px-2 py-1 rounded hover:bg-[var(--card)] hover:text-[var(--foreground)]">5. 运行时与干预</a>
+        <a href="#sec-6" class="px-2 py-1 rounded hover:bg-[var(--card)] hover:text-[var(--foreground)]">6. 故障与案例</a>
+        <a href="#sec-7" class="px-2 py-1 rounded hover:bg-[var(--card)] hover:text-[var(--foreground)]">7. 评测与进度</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 py-6 space-y-10 text-sm">
+
+    <!-- ==================== 0. 导读与核心术语 ==================== -->
+    <section id="sec-0" class="section-anchor space-y-4">
+      <div class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-5 space-y-3">
+        <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full border border-[var(--primary)] text-xs font-medium" style="color:var(--primary)">
+          核心目标　用有限真卡，贴近生产环境复现 AI 基础设施跨层故障
+        </div>
+        <h1 class="text-xl sm:text-2xl font-bold leading-snug">
+          资源受限时，怎样高保真复现真实集群故障并评测排障能力？
+        </h1>
+        <p class="text-[var(--muted-foreground)] leading-relaxed">
+          生产中的 AI 集群故障跨越<strong>训练、推理与后训练</strong>，既包含显存溢出、算子崩溃、通信超时、服务假活等<strong>硬故障</strong>，也包含算力争用、共享链路拥塞、调度阻塞等<strong>隐性退化</strong>（例如四卡 DDP 中，算力争用 109.17 ms 与网络限速 109.68 ms 仅差 0.51 ms，只看外部指标根本分不清根因）。<strong>XOpsBench</strong> 通过“原生框架真实触发 + 选择性混合执行 + 真实网络队列竞争”，在少量物理 GPU 上尽量保留接近生产环境的<strong>原始日志、跨层因果传播与定向修复反馈</strong>，先校验环境诊断保真度，再评估 Agent 的真实排障与修复能力。
+        </p>
+      </div>
+
+      <!-- 3-Term Plain Chinese Dictionary -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+        <div class="rounded-lg bg-[var(--card)] border border-[var(--border)] p-3.5 space-y-1">
+          <div class="font-semibold text-sm">术语 1 · 选择性保真执行</div>
+          <p class="text-[var(--muted-foreground)] leading-relaxed">
+            按排障需要为计算、状态与通信分配执行档位。<strong>L2 原生执行</strong>在真卡上运行真实框架与关键状态（梯度、KV 缓存、权重等），<strong>L1 网络实发</strong>让流量进入真实队列竞争，<strong>L0 时序推演</strong>在 CPU 上按依赖与实测耗时推进其余节点。
+          </p>
+        </div>
+        <div class="rounded-lg bg-[var(--card)] border border-[var(--border)] p-3.5 space-y-1">
+          <div class="font-semibold text-sm">术语 2 · 真实因果与单一推进权</div>
+          <p class="text-[var(--muted-foreground)] leading-relaxed">
+            故障由原生框架或底层资源真实触发，日志、报错与队列拥塞自然涌现而非查表编造。每条通信只交给唯一执行方负责，收齐回执才放行下游依赖，确保跨层传播真实可溯。
+          </p>
+        </div>
+        <div class="rounded-lg bg-[var(--card)] border border-[var(--border)] p-3.5 space-y-1">
+          <div class="font-semibold text-sm">术语 3 · 答案隔离与定向干预</div>
+          <p class="text-[var(--muted-foreground)] leading-relaxed">
+            故障位置与触发计划严格私有，选择器和 Agent 均无法读取。通过对比维持故障、正确修复与无关操作后的真实业务变化，双向核验仿真环境与 Agent 的诊断准确性。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 1. 四层全景架构 ==================== -->
+    <section id="sec-1" class="section-anchor space-y-3">
+      <div class="space-y-1">
+        <h2 class="text-lg font-bold">一、四层架构如何协作</h2>
+        <p class="text-[var(--muted-foreground)] text-xs leading-relaxed">
+          故障在原生框架或实际资源上触发。选择器根据公开候选集和预算分配资源，执行引擎按依赖推进并记录证据。评测分两步，先核对实验环境保留了哪些线索，再看 Agent 如何利用这些线索。
+        </p>
+      </div>
+
+      <div class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-2.5 text-xs">
+        <!-- Layer 1 -->
+        <div class="rounded-lg border border-[var(--border)] p-3">
+          <div class="flex flex-wrap items-center justify-between gap-1 mb-2">
+            <span class="font-semibold">① 工作负载与故障来源 <span class="mono text-[var(--muted-foreground)]">workloads/ + scenarios/</span></span>
+            <span class="text-[var(--muted-foreground)]">原生案例、真实资源竞争和待接入框架分开记录</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <div class="rounded border border-[var(--border)] px-2.5 py-2">
+              <div class="font-semibold">训练 Training</div>
+              <div class="text-[var(--muted-foreground)] mt-0.5">DDP 混合执行 · FastMoE 子组回放</div>
+            </div>
+            <div class="rounded border border-[var(--border)] px-2.5 py-2">
+              <div class="font-semibold">推理服务 Serving</div>
+              <div class="text-[var(--muted-foreground)] mt-0.5">nano-vLLM 四卡 12 分支验收 · vLLM #20139 组件对照</div>
+            </div>
+            <div class="rounded border border-[var(--border)] px-2.5 py-2">
+              <div class="font-semibold">后训练 Post-training</div>
+              <div class="text-[var(--muted-foreground)] mt-0.5">TRL 既有案例 · verl 双卡 988 MB 权重同步实测</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-6 text-[var(--muted-foreground)]">
+          <span>↓ 轻量事件与时序采集 (<span class="mono">profiling/</span>)</span>
+          <span>↓ 私有故障控制器 (<span class="mono">orchestration/faults/</span>)</span>
+        </div>
+
+        <!-- Layer 2 -->
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+          <div class="sm:col-span-8 rounded-lg border border-[var(--primary)] p-3 space-y-1.5">
+            <div class="flex flex-wrap items-center justify-between gap-1">
+              <span class="font-semibold">② 动态执行图与保真度分配</span>
+              <span class="mono text-[var(--muted-foreground)]">workloads/adapters/ + execution/graph/ + selection/</span>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              <span class="px-2 py-0.5 rounded border border-[var(--border)]">计算依赖</span>
+              <span class="px-2 py-0.5 rounded border border-[var(--border)]">通信依赖</span>
+              <span class="px-2 py-0.5 rounded border border-[var(--border)]">调度依赖</span>
+              <span class="px-2 py-0.5 rounded border border-[var(--border)]">状态依赖</span>
+              <span class="px-2 py-0.5 rounded border border-[var(--primary)] font-semibold">共享资源竞争边</span>
+            </div>
+            <div class="text-[var(--muted-foreground)]">
+              选择器依据公开负载 <span class="mono">WorkloadSpec</span> 、对称候选集 <span class="mono">ConfusionSet</span> 和预算做初始分配。同组健康与故障实验使用相同布局，运行时只根据可见信号调整后续流量。
+            </div>
+          </div>
+          <div class="sm:col-span-4 rounded-lg border border-[var(--border)] p-3 space-y-1">
+            <div class="font-semibold">私有故障计划与执行</div>
+            <div class="text-[var(--muted-foreground)]">1. <b class="text-[var(--foreground)]">Activate</b>　触发故障或资源干预</div>
+            <div class="text-[var(--muted-foreground)]">2. <b class="text-[var(--foreground)]">Intervene</b>　按实验分组执行干预</div>
+            <div class="text-[var(--muted-foreground)]">3. <b class="text-[var(--foreground)]">Cleanup</b>　撤销干预并检查残留</div>
+          </div>
+        </div>
+
+        <div class="text-center text-[var(--muted-foreground)]">↓ ③ 混合执行　每条通信由一个执行方负责，依赖接收结果的操作等回执后再执行 ↓</div>
+
+        <!-- Layer 3 -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+          <div class="rounded-lg border border-[var(--border)] p-3" style="border-left: 3px solid var(--success)">
+            <div class="font-semibold" style="color:var(--success)">Level 2 · 真卡计算</div>
+            <div class="text-[var(--muted-foreground)] mt-1">四卡混合时序实验使用冻结权重复现计算节奏；双卡三负载网络闭环已进一步实测真实梯度更新、KV 块回收与权重加载。</div>
+          </div>
+          <div class="rounded-lg border border-[var(--border)] p-3" style="border-left: 3px solid var(--warning)">
+            <div class="font-semibold" style="color:var(--warning)">Level 1 · 网络实发</div>
+            <div class="text-[var(--muted-foreground)] mt-1"><span class="mono">TCP Worker</span>发送业务数据， <span class="mono">Rust 背景流</span> 经 <span class="mono">NetOpsBench</span> 规划的 Linux Clos 拓扑与业务流争用同一出口。</div>
+          </div>
+          <div class="rounded-lg border border-[var(--border)] p-3" style="border-left: 3px solid var(--border)">
+            <div class="font-semibold">Level 0 · CPU 时序推演</div>
+            <div class="text-[var(--muted-foreground)] mt-1"><span class="mono">simulator/</span> 按健康采集结果推进另外两个 Rank 的计算。被简化的通信保留依赖和时序，不产生相应网络流量。</div>
+          </div>
+        </div>
+
+        <div class="text-center text-[var(--muted-foreground)]">↓ 跨层证据归档（<span class="mono">evidence/</span>）　按路径记录原生日志、可观测的时间戳、端口计数与队列状态 ↓</div>
+
+        <!-- Layer 4 -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div class="rounded-lg border border-[var(--border)] p-3">
+            <div class="font-semibold">④-A 环境保真度评测 <span class="mono text-[var(--muted-foreground)]">evaluation/fidelity/</span></div>
+            <div class="text-[var(--muted-foreground)] mt-1">与原生参照比较首异常、传播边、根因可区分性、干预方向与排序、健康态虚假线索。缺失的观测单独标记。</div>
+          </div>
+          <div class="rounded-lg border border-[var(--border)] p-3">
+            <div class="font-semibold">④-B Agent 排障评测 <span class="mono text-[var(--muted-foreground)]">diagnostics/ + engine/</span></div>
+            <div class="text-[var(--muted-foreground)] mt-1">Agent 用受限工具查询证据，评测器核对实际送达的证据编号。回放可检验取证过程，验证新干预的效果需要再次运行。</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Unified Observation & Generic Execution Graph Card -->
+      <div class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-3 text-xs">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--card-border)] pb-2">
+          <span class="font-semibold">不同框架实现各异，如何不改源码就能统一观测？</span>
+          <span class="text-[var(--muted-foreground)]">只在固定卡口旁观 · 适配层统一翻译</span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+          <div class="rounded-lg border border-[var(--border)] p-3 space-y-1">
+            <div class="font-semibold" style="color:var(--primary)">① 只盯 4 个固定“卡口”</div>
+            <p class="text-[var(--muted-foreground)] leading-relaxed">
+              分布式 AI 框架的故障传播都会经过 4 个固定卡口：<b>通信出口</b>（集合通信/共享内存/KV 传输）、<b>计算边界</b>（前反向/推理执行）、<b>调度与关键状态</b>（请求排班/KV 池/权重同步）、<b>报错与系统外层</b>（异常堆栈/进程/网卡队列）。
+            </p>
+          </div>
+          <div class="rounded-lg border border-[var(--border)] p-3 space-y-1">
+            <div class="font-semibold" style="color:var(--warning)">② 只读旁观挂载（零改上游源码）</div>
+            <p class="text-[var(--muted-foreground)] leading-relaxed">
+              启动进程时自动挂上只读外壳、轻量 GPU 事件计时或进程外端口/内核采集——原样传参、原样抛错，不改动原框架一行业务逻辑，保留最真实的原始故障。
+            </p>
+          </div>
+          <div class="rounded-lg border border-[var(--border)] p-3 space-y-1">
+            <div class="font-semibold" style="color:var(--success)">③ 统一翻译成通用执行图</div>
+            <p class="text-[var(--muted-foreground)] leading-relaxed">
+              各框架吐出的原始事实被薄适配层统一翻译为<b>标准事件节点 + 5 类标准因果边</b>（计算 / 通信 / 调度 / 状态 / 竞争）。已提交历史锁死不可改，底层引擎与离线评测 100% 跨框架通用。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. 单机怎么造出真实交换机网络 ==================== -->
+    <section id="sec-2" class="section-anchor space-y-3">
+      <div class="space-y-1">
+        <h2 class="text-lg font-bold">二、单机怎样复现跨主机的网络竞争？</h2>
+        <p class="text-[var(--muted-foreground)] text-xs leading-relaxed">
+          通过 <span class="mono">FabricBackend</span> 接入隔离网络。NetOpsBench 提供拓扑，Linux 用独立网络命名空间模拟主机和路由节点，用 <span class="mono">veth</span> 连接相邻节点，在共享出口用 <span class="mono">tc</span> 限速。检查端口字节增量，确认业务流没有走本机 <span class="mono">lo</span> 回环。Linux Clos 依托用户命名空间（免 root、零镜像开销）作为论文主线默认网络后端；Containerlab + SONiC-VS 作为可选后端，用于后续跨后端复核。
+        </p>
+      </div>
+
+      <!-- Clos / netns / tc 3-Concept Card -->
+      <div class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-3 text-xs">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--card-border)] pb-2">
+          <span class="font-semibold">三个基础概念一次看懂：单机怎么跑出真实交换机排队？</span>
+          <span class="text-[var(--muted-foreground)]">真协议栈 · 真排队 · 不用公式算耗时</span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+          <div class="rounded-lg border border-[var(--border)] p-3 space-y-1">
+            <div class="font-semibold" style="color:var(--primary)">什么是 Clos 网络？</div>
+            <p class="text-[var(--muted-foreground)] leading-relaxed">
+              用多级小交换机全互联拼出的叶-脊（Leaf-Spine）拓扑。任意跨机架节点跳数一致，且天然存在前景业务流与背景流撞车的共享上联出口。
+            </p>
+          </div>
+          <div class="rounded-lg border border-[var(--border)] p-3 space-y-1">
+            <div class="font-semibold" style="color:var(--warning)">什么是网络命名空间？</div>
+            <p class="text-[var(--muted-foreground)] leading-relaxed">
+              Linux 内核把一台物理机切出多个彼此隔离的“虚拟网络栈”，每个空间都有独立网卡、IP、路由表和队列；再用虚拟网线把它们相连，数据包必须老实走真实内核协议栈，不会走本机捷径。
+            </p>
+          </div>
+          <div class="rounded-lg border border-[var(--border)] p-3 space-y-1">
+            <div class="font-semibold" style="color:var(--success)">带宽与延迟怎么模拟？</div>
+            <p class="text-[var(--muted-foreground)] leading-relaxed">
+              <b>不用数学公式算耗时</b>。在虚拟网口挂上 Linux 内核流量控制队列（令牌桶限速、延迟与丢包），让真实 TCP/NCCL 数据包自己抢令牌、排队积压、触发拥塞退避并在解除限速后自然恢复。
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-3 text-xs">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--card-border)] pb-2">
+          <span class="font-semibold">单机 Linux Clos 实测拓扑 · 4 台逻辑主机、2 个叶节点、2 个脊节点</span>
+          <span class="text-[var(--muted-foreground)]">用三条探针流核对实际路径</span>
+        </div>
+
+        <!-- Spine -->
+        <div class="grid grid-cols-2 gap-4 sm:px-10">
+          <div class="rounded-lg border border-[var(--border)] p-2.5 text-center">
+            <div class="font-semibold">Spine 0 · 跨叶转发</div>
+            <div class="text-[var(--muted-foreground)]">静态路由固定经过此节点</div>
+          </div>
+          <div class="rounded-lg border border-[var(--border)] p-2.5 text-center">
+            <div class="font-semibold">Spine 1 · 备用路径</div>
+            <div class="text-[var(--muted-foreground)]">本轮未启用等价多路径转发（ECMP）</div>
+          </div>
+        </div>
+
+        <!-- Uplinks -->
+        <div class="grid grid-cols-2 gap-4 text-center mono text-[11px]">
+          <div class="rounded border py-1" style="border-color:var(--error);color:var(--error)">▲ ▼ Leaf 0 的 eth20 上联出口施加 tc 限速</div>
+          <div class="rounded border border-[var(--border)] py-1 text-[var(--muted-foreground)]">▲ ▼ 对照流在 Leaf 1 内转发，绕开限速口</div>
+        </div>
+
+        <!-- Leaf -->
+        <div class="grid grid-cols-2 gap-4">
+          <div class="rounded-lg border-2 p-2.5 text-center" style="border-color:var(--warning)">
+            <div class="font-semibold">Leaf 0 · 共享出口</div>
+            <div class="text-[var(--muted-foreground)]">前景流 0→2 和背景流 1→3 经同一方向的 leaf0/eth20 发出</div>
+          </div>
+          <div class="rounded-lg border border-[var(--border)] p-2.5 text-center">
+            <div class="font-semibold">Leaf 1 · 接收侧</div>
+            <div class="text-[var(--muted-foreground)]">叶内对照流 3→2 在本次探针中使共享出口增加 0 字节</div>
+          </div>
+        </div>
+
+        <!-- Hosts -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1">
+          <div class="rounded-lg border border-[var(--border)] p-2.5" style="border-top: 3px solid var(--success)">
+            <div class="font-semibold" style="color:var(--success)">L2 · 原生计算</div>
+            <div class="text-[var(--muted-foreground)] mt-1">真卡执行需要框架状态的计算。图中的档位表示执行方式，主机编号只标识流量端点。</div>
+          </div>
+          <div class="rounded-lg border border-[var(--border)] p-2.5" style="border-top: 3px solid var(--warning)">
+            <div class="font-semibold" style="color:var(--warning)">L1 · 传输与竞争</div>
+            <div class="text-[var(--muted-foreground)] mt-1">由 <span class="mono">TCP Worker</span> 和 <span class="mono">Rust 背景流发生器</span>分别执行业务与竞争传输，用收发回执和端口增量验证路径。</div>
+          </div>
+          <div class="rounded-lg border border-[var(--border)] p-2.5" style="border-top: 3px solid var(--border)">
+            <div class="font-semibold">L0 · 依赖与时序</div>
+            <div class="text-[var(--muted-foreground)] mt-1">无须实发的通信按时序推进。观察到异常等待后，可在窗口边界改用实发，只影响尚未发出的消息。</div>
+          </div>
+        </div>
+
+        <!-- 5-Group Experiment Strip -->
+        <div class="rounded-lg border border-[var(--border)] p-2.5 flex flex-wrap items-center justify-between gap-2">
+          <span class="font-semibold">Linux Clos 单轮对照　恢复收益为维持限速与解除限速的步时中位数之差</span>
+          <div class="flex flex-wrap gap-1.5 text-[var(--muted-foreground)]">
+            <span class="px-2 py-0.5 rounded border border-[var(--border)]"><b>R</b> 原生全流参照</span>
+            <span class="px-2 py-0.5 rounded border border-[var(--border)]"><b>H</b> 混合全流，H−R 为 +12.63 ms</span>
+            <span class="px-2 py-0.5 rounded border border-[var(--border)]"><b>P</b> 删除背景流，P−H 为 −22.51 ms</span>
+            <span class="px-2 py-0.5 rounded border border-[var(--border)]"><b>A</b> 单连接平滑聚合，A−H 为 +1.45 ms</span>
+            <span class="px-2 py-0.5 rounded border border-[var(--primary)] font-semibold text-[var(--foreground)]"><b>O</b> 保留共享出口竞争流，O−H 为 +0.17 ms</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. 端到端 64 卡全流程沙盘 ==================== -->
+    <section id="sec-3" class="section-anchor space-y-3">
+      <div class="space-y-1">
+        <h2 class="text-lg font-bold">三、用 64 个逻辑 Rank 演示故障如何传播</h2>
+        <p class="text-[var(--muted-foreground)] text-xs leading-relaxed">
+          以下是 <strong>64 个 Rank 的教学示例</strong>。假设第 8 步 <span class="mono">leaf0/eth20</span> 发生拥塞，步时从 90 ms 升至 145 ms。点击 <strong>步骤 1 至 6 或 ▶</strong>，跟踪哪些计算需要真卡、哪些流量需要实发，以及谁在等待。这里的规模和时间均为示意，四卡实测见第五节。
+        </p>
+      </div>
+
+      <div class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-3 text-xs">
+        <div class="flex items-center justify-between gap-2 pb-2 border-b border-[var(--card-border)]">
+          <div class="flex items-center gap-1 overflow-x-auto whitespace-nowrap">
+            <button class="s3-pill px-2.5 py-1 rounded border border-[var(--border)] transition" onclick="s3_go(0)">1. 离线采集</button>
+            <button class="s3-pill px-2.5 py-1 rounded border border-[var(--border)] transition" onclick="s3_go(1)">2. 按候选集分配</button>
+            <button class="s3-pill px-2.5 py-1 rounded border border-[var(--border)] transition" onclick="s3_go(2)">3. 按依赖执行</button>
+            <button class="s3-pill px-2.5 py-1 rounded border border-[var(--border)] transition" onclick="s3_go(3)">4. 观察故障传播</button>
+            <button class="s3-pill px-2.5 py-1 rounded border border-[var(--border)] transition" onclick="s3_go(4)">5. 查跨层证据</button>
+            <button class="s3-pill px-2.5 py-1 rounded border border-[var(--border)] transition" onclick="s3_go(5)">6. 干预与评分</button>
+          </div>
+          <div class="flex items-center gap-1 shrink-0">
+            <button onclick="s3_go((s3_cur+5)%6)" class="px-2 py-1 rounded border border-[var(--border)]">◀</button>
+            <button onclick="s3_go((s3_cur+1)%6)" class="px-2 py-1 rounded border border-[var(--border)]">▶</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
+          <div class="sm:col-span-7 rounded-lg border border-[var(--border)] p-3 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="font-semibold">64 个逻辑 Rank · 4 张真卡预算示意</span>
+              <span id="s3-badge" class="mono px-2 py-0.5 rounded border border-[var(--border)]"></span>
+            </div>
+            <div class="grid grid-cols-2 gap-3 px-4">
+              <div class="rounded border border-[var(--border)] py-1 text-center font-medium">Spine 0 (软件交换机)</div>
+              <div class="rounded border border-[var(--border)] py-1 text-center font-medium">Spine 1 (软件交换机)</div>
+            </div>
+            <div class="grid grid-cols-4 gap-1.5 text-center mono text-[11px]">
+              <div id="s3-link0" class="rounded py-0.5 border border-[var(--border)]"></div>
+              <div class="rounded py-0.5 border border-[var(--border)]">▲ 上联正常</div>
+              <div class="rounded py-0.5 border border-[var(--border)] text-[var(--muted-foreground)]">▲ 跳过发包</div>
+              <div class="rounded py-0.5 border border-[var(--border)] text-[var(--muted-foreground)]">▲ 跳过发包</div>
+            </div>
+            <div class="grid grid-cols-4 gap-1.5">
+              <div id="s3-leaf0" class="rounded border border-[var(--border)] p-1.5 space-y-1">
+                <div class="font-semibold text-center">Leaf 0</div>
+                <div class="text-[11px] text-center text-[var(--muted-foreground)]">Rank 0..15</div>
+                <div id="s3-dots-0" class="grid grid-cols-4 gap-1 justify-items-center pt-0.5"></div>
+                <div id="s3-bg0" class="text-[11px] text-center rounded py-0.5 border border-transparent text-[var(--muted-foreground)]"></div>
+              </div>
+              <div class="rounded border border-[var(--border)] p-1.5 space-y-1">
+                <div class="font-semibold text-center">Leaf 1</div>
+                <div class="text-[11px] text-center text-[var(--muted-foreground)]">Rank 16..31</div>
+                <div id="s3-dots-1" class="grid grid-cols-4 gap-1 justify-items-center pt-0.5"></div>
+                <div class="text-[11px] text-center py-0.5 text-[var(--muted-foreground)]">常规跨机流</div>
+              </div>
+              <div class="rounded border border-[var(--border)] p-1.5 space-y-1">
+                <div class="font-semibold text-center">Leaf 2</div>
+                <div class="text-[11px] text-center text-[var(--muted-foreground)]">Rank 32..47</div>
+                <div id="s3-dots-2" class="grid grid-cols-4 gap-1 justify-items-center pt-0.5"></div>
+                <div class="text-[11px] text-center py-0.5 text-[var(--muted-foreground)]">远端支路</div>
+              </div>
+              <div class="rounded border border-[var(--border)] p-1.5 space-y-1">
+                <div class="font-semibold text-center">Leaf 3</div>
+                <div class="text-[11px] text-center text-[var(--muted-foreground)]">Rank 48..63</div>
+                <div id="s3-dots-3" class="grid grid-cols-4 gap-1 justify-items-center pt-0.5"></div>
+                <div class="text-[11px] text-center py-0.5 text-[var(--muted-foreground)]">远端支路</div>
+              </div>
+            </div>
+            <div class="flex flex-wrap justify-between gap-2 pt-1.5 border-t border-[var(--card-border)] text-[11px] text-[var(--muted-foreground)]">
+              <span class="flex items-center gap-1"><i class="dot" style="background:var(--success)"></i> L2 真卡计算（4 个）</span>
+              <span class="flex items-center gap-1"><i class="dot" style="background:var(--warning)"></i> L1 网络实发</span>
+              <span class="flex items-center gap-1"><i class="dot" style="background:var(--border)"></i> L0 时序推演</span>
+            </div>
+          </div>
+
+          <div class="sm:col-span-5 rounded-lg border border-[var(--border)] p-3 flex flex-col justify-between space-y-2">
+            <div class="space-y-2">
+              <div id="s3-title" class="font-semibold text-sm"></div>
+              <div id="s3-who" class="px-2 py-1 rounded border border-[var(--border)] text-[var(--muted-foreground)]"></div>
+              <div id="s3-body" class="space-y-1.5 leading-relaxed"></div>
+            </div>
+            <div id="s3-bar" class="rounded border border-[var(--border)] p-2 mono text-[11px]"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. 不看答案的资源分配算法 ==================== -->
+    <section id="sec-4" class="section-anchor space-y-3">
+      <div class="space-y-1">
+        <h2 class="text-lg font-bold">四、预算有限时，哪些计算和通信必须真实执行？</h2>
+        <p class="text-[var(--muted-foreground)] text-xs leading-relaxed">
+          选择器先列出容易混淆的根因，再找出能区分它们的证据。<strong>初始分配不读取本轮故障答案</strong>。图中用 4 张卡、10 条流和 6 对候选演示。重点看 <strong>第 5、6 步</strong>，删除背景流会丢掉什么证据，出现异常等待后又能补回哪些。实际 DDP 选择实验使用 2 张卡、最多 4 条背景流和 15 对候选。
+        </p>
+      </div>
+
+      <!-- Selection Intuition & Evidence Authenticity Card -->
+      <div class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-3 text-xs">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--card-border)] pb-2">
+          <span class="font-semibold">选择策略具体在选什么？日志和证据链真不真实？</span>
+          <span class="text-[var(--muted-foreground)]">先定分配方案，再真跑出因果与日志</span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div class="rounded-lg border border-[var(--border)] p-3 space-y-1.5">
+            <div class="font-semibold" style="color:var(--primary)">具体选哪两样（双硬预算分配）</div>
+            <div class="text-[var(--muted-foreground)] leading-relaxed">
+              先强制锁定必须保持原生状态的底座，剩下的 GPU 与网络预算只挑两样：<br>
+              1. <b>哪些逻辑节点上真 GPU</b>：选中跑真实计算与显存竞争，未选中由 CPU 按健康基准推演；<br>
+              2. <b>哪些业务流/背景流走真网络排队</b>：选中走真实交换机队列抢带宽，未选中省略发包。
+            </div>
+          </div>
+          <div class="rounded-lg border border-[var(--border)] p-3 space-y-1.5">
+            <div class="font-semibold" style="color:var(--warning)">四种策略区别 &amp; 运行时动态升级</div>
+            <div class="text-[var(--muted-foreground)] leading-relaxed">
+              同样预算下：<b>随机选择</b>（按固定种子随机抽样）、<b>关键路径</b>（只保最慢主干）、<b>性能优先</b>（只压平均步时）、<b>诊断感知</b>（优先选最能把相似候选根因区分开的节点与共享出口背景流）。<br>
+              <b>动态升级硬规矩</b>：用前 5 个已完成步骤算出抗噪波动阈值；一旦检验步延迟越界，<b>绝不中途换真卡或撤回已发包</b>，只在剩余预算内把<b>尚未放行的相关流</b>升为真实发包。
+            </div>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div class="rounded-lg border border-[var(--border)] p-2.5 flex items-start gap-2">
+            <span class="px-1.5 py-0.5 rounded border border-[var(--primary)] font-semibold shrink-0" style="color:var(--primary)">开跑前</span>
+            <span class="text-[var(--muted-foreground)] leading-relaxed">公开排查对照表（候选观测矩阵）由公开拓扑与并行结构提前列出，记录常见故障分别需要哪些真卡或真网络流才能看清线索，<b>只用来决定把真卡和真网预算花在哪</b>，绝不偷看本轮故障答案。</span>
+          </div>
+          <div class="rounded-lg border border-[var(--border)] p-2.5 flex items-start gap-2">
+            <span class="px-1.5 py-0.5 rounded border border-[var(--success)] font-semibold shrink-0" style="color:var(--success)">开跑后</span>
+            <span class="text-[var(--muted-foreground)] leading-relaxed">框架报错堆栈、队列排队积压、跨层阻塞拖慢与解除限速后的恢复，<b>全由真框架与真内核自然涌现</b>；选错了只会让真实证据丢失，绝不会凭空伪造日志。</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-3 text-xs">
+        <div class="flex items-center justify-between gap-2 pb-2 border-b border-[var(--card-border)]">
+          <div class="flex items-center gap-1 overflow-x-auto whitespace-nowrap">
+            <button class="s4-pill px-2.5 py-1 rounded border border-[var(--border)] transition" onclick="s4_go(0)">1. 列出候选对</button>
+            <button class="s4-pill px-2.5 py-1 rounded border border-[var(--border)] transition" onclick="s4_go(1)">2. 找共享出口</button>
+            <button class="s4-pill px-2.5 py-1 rounded border border-[var(--border)] transition" onclick="s4_go(2)">3. 分配真卡</button>
+            <button class="s4-pill px-2.5 py-1 rounded border border-[var(--border)] transition" onclick="s4_go(3)">4. 预留实发预算</button>
+            <button class="s4-pill px-2.5 py-1 rounded border border-[var(--border)] transition" onclick="s4_go(4)">5. 删除背景流</button>
+            <button class="s4-pill px-2.5 py-1 rounded border border-[var(--border)] transition" onclick="s4_go(5)">6. 根据等待升档</button>
+          </div>
+          <div class="flex items-center gap-1 shrink-0">
+            <button onclick="s4_go((s4_cur+5)%6)" class="px-2 py-1 rounded border border-[var(--border)]">◀</button>
+            <button onclick="s4_go((s4_cur+1)%6)" class="px-2 py-1 rounded border border-[var(--border)]">▶</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
+          <div class="sm:col-span-7 rounded-lg border border-[var(--border)] p-3 space-y-2">
+            <div class="grid grid-cols-3 gap-1.5 text-center mono text-[11px]">
+              <div class="rounded border border-[var(--border)] py-1"><div class="text-[var(--muted-foreground)]">真 GPU 预算</div><div id="s4-gpu" class="font-semibold text-xs"></div></div>
+              <div class="rounded border border-[var(--border)] py-1"><div class="text-[var(--muted-foreground)]">实发流预算</div><div id="s4-net" class="font-semibold text-xs"></div></div>
+              <div class="rounded border border-[var(--border)] py-1"><div class="text-[var(--muted-foreground)]">已覆盖的候选对</div><div id="s4-pair" class="font-semibold text-xs"></div></div>
+            </div>
+            <div class="grid grid-cols-3 gap-2">
+              <div id="s4-dom0" class="rounded border border-[var(--border)] p-2 space-y-1.5">
+                <div class="flex justify-between items-center"><span class="font-semibold">Leaf 0 域</span><span id="s4-t0" class="mono text-[11px] px-1 rounded border border-[var(--border)]"></span></div>
+                <div id="s4-n0" class="rounded border border-[var(--border)] px-2 py-1 text-[11px]">角色/Rank A组 (16)</div>
+                <div id="s4-f0a" class="rounded border border-[var(--border)] px-2 py-1 text-[11px]">业务流 F1..F2 (2条)</div>
+                <div id="s4-f0b" class="rounded border border-[var(--border)] px-2 py-1 text-[11px]">共享背景流 F3..F5 (3条)</div>
+              </div>
+              <div id="s4-dom1" class="rounded border border-[var(--border)] p-2 space-y-1.5">
+                <div class="flex justify-between items-center"><span class="font-semibold">Leaf 1 域</span><span id="s4-t1" class="mono text-[11px] px-1 rounded border border-[var(--border)]"></span></div>
+                <div id="s4-n1" class="rounded border border-[var(--border)] px-2 py-1 text-[11px]">角色/Rank B组 (16)</div>
+                <div id="s4-f1a" class="rounded border border-[var(--border)] px-2 py-1 text-[11px]">业务流 F6..F7 (2条)</div>
+                <div id="s4-f1b" class="rounded border border-[var(--border)] px-2 py-1 text-[11px]">共享背景流 F8 (1条)</div>
+              </div>
+              <div id="s4-dom2" class="rounded border border-[var(--border)] p-2 space-y-1.5">
+                <div class="flex justify-between items-center"><span class="font-semibold">Leaf 2..3 域</span><span id="s4-t2" class="mono text-[11px] px-1 rounded border border-[var(--border)]"></span></div>
+                <div id="s4-n2" class="rounded border border-[var(--border)] px-2 py-1 text-[11px]">其他逻辑 Rank（32）</div>
+                <div id="s4-f2a" class="rounded border border-[var(--border)] px-2 py-1 text-[11px]">次要跨机流 F9..F10</div>
+                <div id="s4-f2b" class="rounded border border-[var(--border)] px-2 py-1 text-[11px]">远端内部流 F11..F20</div>
+              </div>
+            </div>
+            <div class="rounded border border-[var(--border)] px-2.5 py-1.5 space-y-1">
+              <div class="text-[11px] text-[var(--muted-foreground)]">需要区分的候选对（示例共 6 对）</div>
+              <div id="s4-pairs" class="grid grid-cols-3 gap-1 text-[11px] mono text-center"></div>
+            </div>
+          </div>
+
+          <div class="sm:col-span-5 rounded-lg border border-[var(--border)] p-3 flex flex-col justify-between space-y-2">
+            <div class="space-y-2">
+              <div id="s4-title" class="font-semibold text-sm"></div>
+              <div id="s4-rule" class="px-2 py-1 rounded border border-[var(--border)] text-[var(--muted-foreground)]"></div>
+              <div id="s4-body" class="space-y-1.5 leading-relaxed"></div>
+            </div>
+            <div id="s4-formula" class="rounded border border-[var(--border)] p-2 mono text-[11px]"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. 运行时五大核心机制 ==================== -->
+    <section id="sec-5" class="section-anchor space-y-3">
+      <div class="space-y-1">
+        <h2 class="text-lg font-bold">五、训练变慢时，怎样判断时间花在计算还是通信上？</h2>
+        <p class="text-[var(--muted-foreground)] text-xs leading-relaxed">
+          从两个梯度桶的计算与传输开始，跟踪一次网络等待如何拖慢后续操作。用 <strong>六类时间戳</strong>定位最早出现延迟的阶段，再用 <strong>七个实验条件</strong>检验哪种干预有效。发送端写完与接收端读完没有固定先后，不能直接相减推算网络耗时。
+        </p>
+      </div>
+
+      <div class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-3 text-xs">
+        <div class="flex items-center justify-between gap-2 pb-2 border-b border-[var(--card-border)]">
+          <div class="flex items-center gap-1 overflow-x-auto whitespace-nowrap">
+            <button class="s5-pill px-2.5 py-1 rounded border border-[var(--border)] transition" onclick="s5_go(0)">1. 计算与通信重叠</button>
+            <button class="s5-pill px-2.5 py-1 rounded border border-[var(--border)] transition" onclick="s5_go(1)">2. 按回执放行</button>
+            <button class="s5-pill px-2.5 py-1 rounded border border-[var(--border)] transition" onclick="s5_go(2)">3. 同象异因示例</button>
+            <button class="s5-pill px-2.5 py-1 rounded border border-[var(--border)] transition" onclick="s5_go(3)">4. 六类时间戳</button>
+            <button class="s5-pill px-2.5 py-1 rounded border border-[var(--border)] transition" onclick="s5_go(4)">5. 验证修复收益</button>
+          </div>
+          <div class="flex items-center gap-1 shrink-0">
+            <button onclick="s5_go((s5_cur+4)%5)" class="px-2 py-1 rounded border border-[var(--border)]">◀</button>
+            <button onclick="s5_go((s5_cur+1)%5)" class="px-2 py-1 rounded border border-[var(--border)]">▶</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
+          <div id="s5-left" class="sm:col-span-7 rounded-lg border border-[var(--border)] p-3 space-y-2"></div>
+          <div class="sm:col-span-5 rounded-lg border border-[var(--border)] p-3 flex flex-col justify-between space-y-2">
+            <div class="space-y-2">
+              <div id="s5-title" class="font-semibold text-sm"></div>
+              <div id="s5-tag" class="px-2 py-1 rounded border border-[var(--border)] text-[var(--muted-foreground)]"></div>
+              <div id="s5-body" class="space-y-1.5 leading-relaxed"></div>
+            </div>
+            <div id="s5-foot" class="rounded border border-[var(--border)] p-2 mono text-[11px]"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. 硬崩溃故障谱系与真实 GitHub 案例 ==================== -->
+    <section id="sec-6" class="section-anchor space-y-3">
+      <div class="space-y-1">
+        <h2 class="text-lg font-bold">六、框架故障案例与复现进度</h2>
+        <p class="text-[var(--muted-foreground)] text-xs leading-relaxed">
+          按症状查看 <strong>通信超时、资源不足、算子异常和任务停滞</strong> 。先选故障类型，再选具体案例。 <strong>原生运行、归档回放和混合执行分开验收</strong>。现有 18 个历史案例可回放。上游 Issue 或 PR 提供复现线索，能否在本地触发、能否缩减后保留传播与恢复效果，都需要分别验证。
+        </p>
+      </div>
+
+      <div class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-2.5 text-xs">
+        <div class="flex items-center gap-1.5 overflow-x-auto whitespace-nowrap pb-2 border-b border-[var(--card-border)]">
+          <button class="s6-cat px-3 py-1.5 rounded-md border border-[var(--border)] transition" onclick="s6_pickCat(0)">① 通信异常与超时</button>
+          <button class="s6-cat px-3 py-1.5 rounded-md border border-[var(--border)] transition" onclick="s6_pickCat(1)">② 显存与资源不足</button>
+          <button class="s6-cat px-3 py-1.5 rounded-md border border-[var(--border)] transition" onclick="s6_pickCat(2)">③ CUDA 与算子异常</button>
+          <button class="s6-cat px-3 py-1.5 rounded-md border border-[var(--border)] transition" onclick="s6_pickCat(3)">④ 停滞与假活</button>
+        </div>
+        <div id="s6-subbar" class="flex items-center gap-1.5 overflow-x-auto whitespace-nowrap text-[11px]"></div>
+        <div id="s6-content" class="grid grid-cols-1 sm:grid-cols-12 gap-3"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 7. 最后 4 个闭环机制 & M1→M5 路线 ==================== -->
+    <section id="sec-7" class="section-anchor space-y-4">
+      <div class="space-y-1">
+        <h2 class="text-lg font-bold">七、怎样验证环境和诊断结果？</h2>
+        <p class="text-[var(--muted-foreground)] text-xs leading-relaxed">
+          依次检查执行图能否跟随调度变化、流量是否按预期竞争、混合执行保留了哪些证据，以及 Agent 的结论是否有取证记录支持。下方的 <strong>M1 → M5</strong> 列出已完成的实验和仍待验证的工作。
+        </p>
+      </div>
+
+      <!-- 4 Closing Mechanisms Sandbox -->
+      <div class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-3 text-xs">
+        <div class="flex items-center justify-between gap-2 pb-2 border-b border-[var(--card-border)]">
+          <div class="flex items-center gap-1 overflow-x-auto whitespace-nowrap">
+            <button class="s7-pill px-2.5 py-1 rounded border border-[var(--border)] transition" onclick="s7_go(0)">1. 调度与状态变化</button>
+            <button class="s7-pill px-2.5 py-1 rounded border border-[var(--border)] transition" onclick="s7_go(1)">2. 发送节奏与并发</button>
+            <button class="s7-pill px-2.5 py-1 rounded border border-[var(--border)] transition" onclick="s7_go(2)">3. 五项保真度指标</button>
+            <button class="s7-pill px-2.5 py-1 rounded border border-[var(--border)] transition" onclick="s7_go(3)">4. 干扰与证据核验</button>
+          </div>
+          <div class="flex items-center gap-1 shrink-0">
+            <button onclick="s7_go((s7_cur+3)%4)" class="px-2 py-1 rounded border border-[var(--border)]">◀</button>
+            <button onclick="s7_go((s7_cur+1)%4)" class="px-2 py-1 rounded border border-[var(--border)]">▶</button>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
+          <div id="s7-left" class="sm:col-span-7 rounded-lg border border-[var(--border)] p-3 space-y-2"></div>
+          <div class="sm:col-span-5 rounded-lg border border-[var(--border)] p-3 flex flex-col justify-between space-y-2">
+            <div class="space-y-2">
+              <div id="s7-title" class="font-semibold text-sm"></div>
+              <div id="s7-tag" class="px-2 py-1 rounded border border-[var(--border)] text-[var(--muted-foreground)]"></div>
+              <div id="s7-body" class="space-y-1.5 leading-relaxed"></div>
+            </div>
+            <div id="s7-foot" class="rounded border border-[var(--border)] p-2 mono text-[11px]"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- M1 -> M5 Roadmap -->
+      <div class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-3 text-xs">
+        <div class="font-semibold text-sm">研发进度　Linux Clos 为主线默认后端，计算/框架侧与网络竞争侧并行推进</div>
+        <div class="grid grid-cols-1 sm:grid-cols-5 gap-2.5">
+          <div class="rounded-lg border-2 border-[var(--primary)] p-2.5 space-y-1">
+            <div class="font-semibold" style="color:var(--primary)">M1 · 校准四卡基准</div>
+            <div class="font-medium">已完成回环网络对照</div>
+            <div class="text-[var(--muted-foreground)]">• 三轮健康步时误差中位数 0.92%<br>• GPU 争用 109.17 ms<br>• 网络限速 109.68 ms</div>
+          </div>
+          <div class="rounded-lg border border-[var(--primary)] p-2.5 space-y-1">
+            <div class="font-semibold">M2 · 网络竞争</div>
+            <div class="font-medium">Linux Clos 已实测</div>
+            <div class="text-[var(--muted-foreground)]">• Linux Clos 主线后端 + 五组对照已实测<br>• 网络侧扩展：可配置拓扑、24 类故障适配与多瓶颈竞争<br>• SONiC-VS 作为 P2 可选跨后端复核</div>
+          </div>
+          <div class="rounded-lg border border-[var(--border)] p-2.5 space-y-1">
+            <div class="font-semibold">M3 · 保真度分配</div>
+            <div class="font-medium">核心机制与尺子校准完成</div>
+            <div class="text-[var(--muted-foreground)]">• 五类依赖、六类时间戳与防泄题契约<br>• 四种策略与窗口升档 · 789 项测试通过<br>• 新增 dependency 跨节点依赖口径，70 次历史运行达 100%（10/10）</div>
+          </div>
+          <div class="rounded-lg border border-[var(--border)] p-2.5 space-y-1">
+            <div class="font-semibold">M4 · 多负载与八卡消融</div>
+            <div class="font-medium">8 卡 vs 2 卡消融已跑通</div>
+            <div class="text-[var(--muted-foreground)]">• FastMoE / nano-vLLM / 三负载 Linux Clos 限速恢复实测 ✅<br>• 8 卡原生 vs 2 卡混合（45 单元）：Diagnosis 原始线索召回 100%（基线 80%）、MAE 1.91 ms（基线 2.82–2.93 ms）、种子 15301 恢复 10.75 ms vs 原生 9.35 ms</div>
+          </div>
+          <div class="rounded-lg border border-[var(--border)] p-2.5 space-y-1">
+            <div class="font-semibold">M5 · 扩充与盲测</div>
+            <div class="font-medium">下一步重点</div>
+            <div class="text-[var(--muted-foreground)]">• 扩充 6–12 组候选背景流拉大策略区分度，查清 GPU 争用 4.35 ms 偏差<br>• 16–128 逻辑单元扩容与多模型 Agent 盲测</div>
+          </div>
+        </div>
+        <div class="flex flex-wrap justify-between gap-2 pt-1 border-t border-[var(--card-border)] text-[var(--muted-foreground)]">
+          <span><b class="text-[var(--foreground)]">案例边界　</b>启动或配置错误保留原生记录和回放，跨节点案例通过传播与恢复校验后再纳入混合执行。</span>
+          <span><b class="text-[var(--foreground)]">网络边界　</b>当前证据来自 Linux 软件队列。物理交换机、RDMA 和大规模集群仍需独立验证。</span>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    /* ================= SECTION 3: 64-RANK WALKTHROUGH ================= */
+    let s3_cur = 0;
+    function s3_renderDots(mode) {
+      for (let l = 0; l < 4; l++) {
+        const box = document.getElementById('s3-dots-' + l);
+        box.innerHTML = '';
+        for (let i = 0; i < 16; i++) {
+          const d = document.createElement('span');
+          d.className = 'dot';
+          if (mode === 'capture') {
+            d.style.background = (l === 0 && i < 4) ? 'var(--primary)' : 'var(--border)';
+          } else {
+            const isL2 = (l === 0 && (i === 1 || i === 2)) || (l === 1 && (i === 1 || i === 2));
+            const isL1 = (l === 0 && !isL2) || (l === 1 && (i === 0 || i === 3 || (mode === 'promoted' && i < 8)));
+            d.style.background = isL2 ? 'var(--success)' : (isL1 ? 'var(--warning)' : 'var(--border)');
+          }
+          box.appendChild(d);
+        }
+      }
+    }
+    const s3_stages = [
+      {
+        dots:'capture', badge:'示例步时约 90 ms', badgeCol:'var(--foreground)',
+        link0:['▲ 采集基线','var(--border)','var(--foreground)'], leaf0:'var(--border)', bg0:['背景流待命','transparent'],
+        title:'第 1 步　用四张真卡采集健康基准',
+        who:'原生 DDP 记录 CPU 提交时间和 GPU 上的 CUDA 事件',
+        body:['• 为便于演算，假设一步的计算用时 <b>82 ms</b>，另有未被计算覆盖的通信 <b>8 ms</b>。','• 实测记录两个梯度桶的大小和就绪时刻，据此构造图中的 64 个逻辑 Rank。','• 同一模型、批量和硬件配置下可复用健康档案。图中规模与耗时均为示例。'],
+        bar:'实测桶大小 1.05 MB、12.77 MB ｜ 示例步时 82 + 8 = 90 ms'
+      },
+      {
+        dots:'blind', badge:'示例预算 4 张真卡 + Linux 网络', badgeCol:'var(--primary)',
+        link0:['▲ eth20 出口队列','var(--warning)','var(--foreground)'], leaf0:'var(--warning)', bg0:['L1 背景流发包','var(--warning)'],
+        title:'第 2 步　给 64 个逻辑 Rank 分配执行方式',
+        who:'选择器读取公开的工作负载、拓扑和候选根因集，故障计划由控制器保管',
+        body:['• <b>L2 绿点，共 4 个</b>。Rank 1、2、17、18 分布在两台叶交换机下，用真卡执行前向和反向计算。','• <b>L1 黄点，共 16 个</b>。CPU 推演计算，选中的通信与背景流经同一出口发送真实 TCP 数据。','• <b>L0 灰点，共 44 个</b>。CPU 按依赖和耗时推进，保留同步关系，省去实际传输。'],
+        bar:'同一候选集内，健康、慢卡和网络拥塞三组共用初始布局'
+      },
+      {
+        dots:'blind', badge:'第 1–7 步正常运行，约 90 ms', badgeCol:'var(--success)',
+        link0:['▲ eth20 正常','var(--success)','var(--success)'], leaf0:'var(--border)', bg0:['背景流并发发送','var(--border)'],
+        title:'第 3 步　按依赖推进计算和通信',
+        who:'协调器统一决定何时发送和何时进入下一步，避免同一条消息重复发送',
+        body:['• <b>绿点 L2</b>。每个梯度桶就绪时记录 <span class="mono">DataReady</span>，首桶可以边传边等后续计算。','• <b>黄点 L1</b>。依赖满足且到达发送时刻后，<span class="mono">TCP Worker</span> 经 Linux 网络命名空间、veth 和静态路由传输数据。','• <b>灰点 L0</b>。按模型推进。协调器还要等真实传输的接收端报告 <span class="mono">RecvDone</span>，再放行依赖这些数据的操作。'],
+        bar:'示例步时 90 ms ｜ 计算 82 ms + 未重叠通信 8 ms'
+      },
+      {
+        dots:'promoted', badge:'第 8 步限速，约 145 ms', badgeCol:'var(--error)',
+        link0:['🔥 eth20 限速','var(--error)','var(--error)'], leaf0:'var(--error)', bg0:['🔥 竞争同一出口','var(--error)'],
+        title:'第 4 步　出口限速如何拖慢训练',
+        who:'实验控制器在 Linux 出口配置令牌桶限速（TBF）',
+        body:['• 从第 8 步起，控制器对 <span class="mono">Leaf0/eth20</span> 限速。选择器和 Agent 只能看到运行中产生的公开信号。','• <b>出口竞争</b>。业务流与背景流在 <span class="mono">eth20</span> 共用队列，未重叠的通信时间从 8 ms 增至 <b>63 ms</b>。','• 接收完成推迟，后续同步也要等，示例步时升至 <b>145 ms</b>。图中另有 4 个灰点转黄，仅影响后续尚未发出的通信。'],
+        bar:'示例步时 145 ms ｜ 计算 82 ms + 未重叠通信 63 ms'
+      },
+      {
+        dots:'promoted', badge:'待验证的出口 Leaf0/eth20', badgeCol:'var(--warning)',
+        link0:['🔎 核对队列计数','var(--error)','var(--error)'], leaf0:'var(--error)', bg0:['🔎 核对背景流路径','var(--warning)'],
+        title:'第 5 步　用六个时间戳定位等待发生在哪里',
+        who:'结合应用日志、收发事件和出口计数，逐段检查延迟',
+        body:['• <b>① DataReady</b> 和 ② CommSubmit 分别标记数据就绪和通信提交。<b>例中数据按时就绪</b>。','• <b>③ SendStart</b> 到 ④ SendCompleteLocal 衡量本地发送耗时。<b>本地发送完成不代表对端已收齐</b>。','• <b>⑤ RecvDone</b> 表示对端收齐，⑥ OperationDone 表示操作完成。结合 <span class="mono">Leaf0/eth20</span> 的路径计数，<b>再用解除限速验证出口影响</b>。'],
+        bar:'同一时钟下的示例 ｜ ① 就绪 82.0 ms ｜ ③ 开始发送 82.3 ms ｜ ⑤ 收齐 145.1 ms'
+      },
+      {
+        dots:'promoted', badge:'示例恢复至 90 ms', badgeCol:'var(--success)',
+        link0:['✅ 已解除限速','var(--success)','var(--success)'], leaf0:'var(--success)', bg0:['背景流保持不变','var(--success)'],
+        title:'第 6 步　比较维持限速和解除限速两组',
+        who:'先核验环境中的恢复收益，再单独评估 Agent 的诊断和行动',
+        body:['• 从第 26 步起，对照组维持限速，示例步时仍为 <b>145 ms</b>。','• 干预组只解除 <span class="mono">Leaf0/eth20</span> 的限速，保持背景流和计算负载不变，示例步时回到 <b>90 ms</b>。','• 运行结束后由控制器执行 <span class="mono">Cleanup</span>。Agent 评测还需核对根因、引用的证据和实际修复效果。'],
+        bar:'示例恢复收益 = 维持组步时 − 解除组步时 = 145 − 90 = +55 ms'
+      }
+    ];
+    function s3_go(i) {
+      s3_cur = i; const s = s3_stages[i];
+      document.querySelectorAll('.s3-pill').forEach((b, k) => b.classList.toggle('pill-active', k === i));
+      s3_renderDots(s.dots);
+      const b = document.getElementById('s3-badge'); b.textContent = s.badge; b.style.color = s.badgeCol; b.style.borderColor = s.badgeCol;
+      const l0 = document.getElementById('s3-link0'); l0.textContent = s.link0[0]; l0.style.borderColor = s.link0[1]; l0.style.color = s.link0[2];
+      document.getElementById('s3-leaf0').style.borderColor = s.leaf0;
+      const bg = document.getElementById('s3-bg0'); bg.textContent = s.bg0[0]; bg.style.borderColor = s.bg0[1];
+      document.getElementById('s3-title').textContent = s.title;
+      document.getElementById('s3-who').textContent = s.who;
+      document.getElementById('s3-body').innerHTML = s.body.map(x => '<div>'+x+'</div>').join('');
+      document.getElementById('s3-bar').textContent = s.bar;
+    }
+
+    /* ================= SECTION 4: SELECTOR ALGORITHM ================= */
+    let s4_cur = 0;
+    const s4_pairNames = ['慢卡 vs CPU 慢','慢卡 vs 叶0网堵','慢卡 vs 状态停滞','叶0网堵 vs 叶1网堵','业务突发 vs 背景抢占','远端异常 vs 本地异常'];
+    function s4_style(id, bc, tc, txt) { const e = document.getElementById(id); e.style.borderColor = bc; e.style.color = tc; if (txt) e.textContent = txt; }
+    const s4_steps = [
+      {
+        gpu:['0 / 4 张','var(--foreground)'], net:['0 / 10 条','var(--foreground)'], pair:['0 / 6 对','var(--muted-foreground)'],
+        pa:[0,0,0,0,0,0],
+        boxes: () => {
+          ['s4-dom0','s4-dom1','s4-dom2','s4-n0','s4-n1','s4-n2','s4-f0a','s4-f0b','s4-f1a','s4-f1b','s4-f2a','s4-f2b'].forEach(id => s4_style(id,'var(--border)','var(--foreground)'));
+          s4_style('s4-t0','var(--border)','var(--muted-foreground)','对称候选'); s4_style('s4-t1','var(--border)','var(--muted-foreground)','对称候选'); s4_style('s4-t2','var(--border)','var(--muted-foreground)','对称候选');
+          document.getElementById('s4-f0b').textContent = '共享背景流 F3..F5 (3条)';
+          document.getElementById('s4-f2a').textContent = '次要跨机流 F9..F10 (2条)';
+        },
+        title:'第 1 步　先列出需要区分的候选根因',
+        rule:'公开输入包括工作负载、拓扑和候选根因集。下方展示六对容易混淆的情况。',
+        body:['• <b>先固定候选集</b>。同一组实验共享候选集，选择器无法读取当前故障计划。','• 本例挑出 <b>6 对候选根因</b>。每次分配资源，都看还能为哪几对保留区分线索。','• 本例预算为 <b>4 张真 GPU</b> 和 <b>10 条实际发包的流</b>。'],
+        formula:'教学算例 ｜ 4 张 GPU、10 条流、6 对候选根因'
+      },
+      {
+        gpu:['0 / 4 张','var(--foreground)'], net:['0 / 10 条','var(--foreground)'], pair:['0 / 6 对','var(--muted-foreground)'],
+        pa:[0,0,0,0,0,0],
+        boxes: () => {
+          s4_style('s4-dom0','var(--warning)','var(--foreground)'); s4_style('s4-dom1','var(--warning)','var(--foreground)'); s4_style('s4-dom2','var(--border)','var(--foreground)');
+          s4_style('s4-t0','var(--warning)','var(--warning)','流量组=5条'); s4_style('s4-t1','var(--warning)','var(--warning)','流量组=3条'); s4_style('s4-t2','var(--border)','var(--muted-foreground)','独立支路');
+          s4_style('s4-f0a','var(--warning)','var(--foreground)'); s4_style('s4-f0b','var(--warning)','var(--foreground)','🔗 共享出口的背景流 F3..F5');
+          s4_style('s4-f1a','var(--warning)','var(--foreground)'); s4_style('s4-f1b','var(--warning)','var(--foreground)','🔗 共享出口的背景流 F8');
+        },
+        title:'第 2 步　找出会竞争同一出口的流',
+        rule:'检查路径方向和时间窗，按共享出口将业务流与背景流分组',
+        body:['• Leaf 0 的业务流 <span class="mono">F1..F2</span> 和背景流 <span class="mono">F3..F5</span> 在重叠的时间窗内<b>共用同一方向的出口</b>。','• <b>这 5 条流构成一个竞争闭包</b>。选择时一并计算成本和收益，避免只留下业务流却漏掉竞争来源。'],
+        formula:'Closure(Leaf0)={F1..F5}(5条) | Closure(Leaf1)={F6..F8}(3条)'
+      },
+      {
+        gpu:['4 / 4 张 (满)','var(--success)'], net:['0 / 10 条','var(--foreground)'], pair:['2 / 6 对','var(--warning)'],
+        pa:[1,0,1,0,0,0],
+        boxes: () => {
+          s4_style('s4-dom0','var(--success)','var(--foreground)'); s4_style('s4-dom1','var(--success)','var(--foreground)'); s4_style('s4-dom2','var(--border)','var(--muted-foreground)');
+          s4_style('s4-t0','var(--success)','var(--success)','2 张真卡'); s4_style('s4-t1','var(--success)','var(--success)','2 张真卡'); s4_style('s4-t2','var(--border)','var(--muted-foreground)','0 张真卡');
+          s4_style('s4-n0','var(--success)','var(--success)','✅ L2 关键角色用 2 张真卡'); s4_style('s4-n1','var(--success)','var(--success)','✅ L2 另一叶下用 2 张真卡'); s4_style('s4-n2','var(--border)','var(--muted-foreground)','L0 由 CPU 推演 32 个 Rank');
+        },
+        title:'第 3 步　优先分配必须保留原生状态的角色',
+        rule:'先满足原生状态要求，再按单位资源能新增的区分对数分配剩余预算',
+        body:['• 需要真实框架状态的角色优先使用 L2，例如负责分配 KV 缓存的执行单元。','• 按本例的候选集，分配结果为 <b>Leaf 0 和 Leaf 1 各 2 张卡</b>。目前能区分慢卡与 CPU 慢、慢卡与状态停滞这两对。'],
+        formula:'本例使用 4 张 GPU ｜ 已覆盖 2 / 6 对'
+      },
+      {
+        gpu:['4 / 4 张 (满)','var(--success)'], net:['8 / 10 条 (余 2 条)','var(--warning)'], pair:['5 / 6 对','var(--success)'],
+        pa:[1,1,1,1,1,0],
+        boxes: () => {
+          s4_style('s4-f0a','var(--warning)','var(--warning)','✅ L1 业务流 F1..F2'); s4_style('s4-f0b','var(--warning)','var(--warning)','✅ L1 背景流 F3..F5');
+          s4_style('s4-f1a','var(--warning)','var(--warning)','✅ L1 业务流 F6..F7'); s4_style('s4-f1b','var(--warning)','var(--warning)','✅ L1 背景流 F8');
+          s4_style('s4-f2a','var(--border)','var(--muted-foreground)','⏸ L0 暂不发包 F9..F10'); s4_style('s4-f2b','var(--border)','var(--muted-foreground)','⏸ L0 CPU 推演 F11..F20');
+          s4_style('s4-t0','var(--success)','var(--success)','L2+完整流量组'); s4_style('s4-t1','var(--success)','var(--success)','L2+完整流量组'); s4_style('s4-t2','var(--border)','var(--muted-foreground)','L0 共 12 条');
+        },
+        title:'第 4 步　按竞争闭包分配真实发包预算',
+        rule:'以新增区分对数除以流量成本，优先保留收益高且放得下的整组流量',
+        body:['• 将 <span class="mono">Closure(Leaf0)</span> 的 5 条流和 <span class="mono">Closure(Leaf1)</span> 的 3 条流 <b>一起放入 L1</b>，占 <b>8 个发包名额</b>。','• 其他 12 条流暂由 CPU 推演。本例还可<b>再分配 2 条流</b>，余量取决于实际分组和预算。'],
+        formula:'L1 使用 8 / 10 条流 ｜ 已覆盖 5 / 6 对'
+      },
+      {
+        gpu:['4 / 4 张','var(--success)'], net:['4 / 10 条 (仅业务流)','var(--error)'], pair:['2 / 6 对 (删流对照)','var(--error)'],
+        pa:[1,0,1,0,0,0],
+        boxes: () => {
+          s4_style('s4-dom0','var(--error)','var(--foreground)');
+          s4_style('s4-f0a','var(--warning)','var(--foreground)','L1 仅留业务流 F1..F2'); s4_style('s4-f0b','var(--error)','var(--error)','❌ 背景流 F3..F5 降到 L0');
+          s4_style('s4-f1a','var(--warning)','var(--foreground)','L1 仅留业务流 F6..F7'); s4_style('s4-f1b','var(--error)','var(--error)','❌ 背景流 F8 降到 L0');
+          s4_style('s4-t0','var(--error)','var(--error)','缺少竞争流'); s4_style('s4-t1','var(--error)','var(--error)','缺少竞争流');
+        },
+        title:'第 5 步　对照实验中，删掉背景流会怎样？',
+        rule:'回到相同起点，仅让四条业务流实际发包，比较同一出口上的竞争变化',
+        body:['• 假设 <span class="mono">F3..F5</span> 和 F8 都只做时间推演，它们便不再占用出口队列。','• <b>本例的变化</b>。第 2、4、5 对失去区分线索，覆盖从 5/6 降至 <b>2/6</b>。下方比较解除限速的收益。R 为原生全流，H 为混合全流，P 删掉背景流，O 保留竞争闭包。'],
+        formula:'一轮 Linux Clos 实测 ｜ P−H −22.51 ms ｜ O−H +0.17 ms ｜ H−R +12.63 ms'
+      },
+      {
+        gpu:['4 / 4 张','var(--success)'], net:['10 / 10 条 (升档后)','var(--primary)'], pair:['6 / 6 对 (示例)','var(--success)'],
+        pa:[1,1,1,1,1,1],
+        boxes: () => {
+          s4_style('s4-dom0','var(--success)','var(--foreground)'); s4_style('s4-dom1','var(--success)','var(--foreground)'); s4_style('s4-dom2','var(--primary)','var(--foreground)');
+          s4_style('s4-f0a','var(--warning)','var(--warning)','✅ L1: F1..F2'); s4_style('s4-f0b','var(--warning)','var(--warning)','✅ L1: 共享流 F3..F5');
+          s4_style('s4-f1a','var(--warning)','var(--warning)','✅ L1: F6..F7'); s4_style('s4-f1b','var(--warning)','var(--warning)','✅ L1: 共享流 F8');
+          s4_style('s4-f2a','var(--primary)','var(--primary)','⚡ F9..F10 从 L0 升为 L1');
+          s4_style('s4-t0','var(--success)','var(--success)','L2+流量组'); s4_style('s4-t1','var(--success)','var(--success)','L2+流量组'); s4_style('s4-t2','var(--primary)','var(--primary)','⚡ 自动升档');
+        },
+        title:'第 6 步　根据运行时信号调整下一窗口的通信',
+        rule:'回到第 4 步的布局。当启动间隔或同步等待超过基线阈值时，重新分配发包预算。',
+        body:['• 图中 <span class="mono">F9..F10</span> 相关等待异常，选择器调用 <span class="mono">replan_on_signal()</span>，用剩余的 <b>2 个名额</b> 将尚未发送的 <span class="mono">F9..F10</span> 从 <b>L0 升为 L1</b>。','• <b>真卡位置不变</b>。图中 6/6 是示例覆盖数。实际 DDP 使用 2 张卡和最多 4 条背景连接，第 8 步等待异常后，在第 9 步前将叶内流换成跨叶竞争流。'],
+        formula:'DDP 实测候选对覆盖从 9/15 升至 12/15 ｜ 此处衡量证据覆盖，Agent 正确率另计'
+      }
+    ];
+    function s4_go(i) {
+      s4_cur = i; const s = s4_steps[i];
+      document.querySelectorAll('.s4-pill').forEach((b, k) => b.classList.toggle('pill-active', k === i));
+      const g = document.getElementById('s4-gpu'); g.textContent = s.gpu[0]; g.style.color = s.gpu[1];
+      const n = document.getElementById('s4-net'); n.textContent = s.net[0]; n.style.color = s.net[1];
+      const p = document.getElementById('s4-pair'); p.textContent = s.pair[0]; p.style.color = s.pair[1];
+      s.boxes();
+      document.getElementById('s4-pairs').innerHTML = s4_pairNames.map((nm, k) => {
+        const ok = s.pa[k];
+        return `<div class="rounded border px-1 py-0.5" style="border-color:${ok?'var(--success)':'var(--border)'};color:${ok?'var(--success)':'var(--muted-foreground)'}">${ok?'✓ ':'○ '}${nm}</div>`;
+      }).join('');
+      document.getElementById('s4-title').textContent = s.title;
+      document.getElementById('s4-rule').textContent = s.rule;
+      document.getElementById('s4-body').innerHTML = s.body.map(x => '<div>'+x+'</div>').join('');
+      document.getElementById('s4-formula').textContent = s.formula;
+    }
+
+    /* ================= SECTION 5: RUNTIME ENGINE ================= */
+    let s5_cur = 0;
+    const s5_views = [
+      {
+        left:`
+          <div class="flex justify-between font-semibold"><span>首桶什么时候可以发送？</span><span class="mono text-[11px]" style="color:var(--success)">1,428 个 Rank 步样本</span></div>
+          <div class="space-y-1.5 pt-1 text-[11px] mono">
+            <div class="text-[var(--muted-foreground)] font-sans">GPU 计算示意，反向传播时两个梯度桶依次就绪</div>
+            <div class="flex gap-1 text-center">
+              <div class="rounded border border-[var(--border)] py-1.5" style="width:32%">前向约 30 ms</div>
+              <div class="rounded border py-1.5 font-semibold" style="width:28%;border-color:var(--primary)">桶 0 就绪 · 1.05 MB</div>
+              <div class="rounded border py-1.5 font-semibold" style="width:40%;border-color:var(--success)">桶 1 就绪 · 12.77 MB</div>
+            </div>
+            <div style="padding-left:52%;color:var(--primary)">↳ 桶 0 满足发送条件后先发 ↓</div>
+            <div class="text-[var(--muted-foreground)] font-sans">TCP Ring 可在桶 1 就绪前开始传输桶 0</div>
+            <div class="flex gap-1 text-center">
+              <div class="py-1.5 text-[var(--muted-foreground)]" style="width:56%">等待桶 0 放行</div>
+              <div class="rounded border py-1.5 font-semibold" style="width:19%;border-color:var(--primary)">传桶 0</div>
+              <div class="rounded border py-1.5 font-semibold" style="width:25%;border-color:var(--warning)">传桶 1</div>
+            </div>
+          </div>
+          <div class="rounded border border-[var(--border)] p-2 text-[11px] text-[var(--muted-foreground)]">如果等全部梯度算完才发送，就会把本可重叠的计算和通信串行化。图中时间仅作示意，桶大小来自实测。</div>`,
+        title:'机制 1 · 按梯度桶放行通信',
+        tag:'profiling/ddp.py · workloads/adapters/ddp_events.py',
+        body:['• 按原生 DDP 的参数分桶。假设<b>桶 0 在第 55 ms 开始发送</b>，此时 GPU 仍可继续计算桶 1。','• 梯度钩子与 CUDA Event 标记就绪边界。控制器再核对提交状态、逻辑时间和前序回执。'],
+        foot:'实测 1,428/1,428 个 Rank 步中，首桶发送早于末桶就绪通知。'
+      },
+      {
+        left:`
+          <div class="flex justify-between font-semibold"><span>网络排队如何影响下一跳？</span><span class="mono text-[11px]" style="color:var(--warning)">按接收回执推进</span></div>
+          <div class="grid grid-cols-4 gap-1.5 pt-1 text-center text-[11px]">
+            <div class="rounded border border-[var(--success)] p-2"><div class="font-semibold">Rank 0 (L1)</div><div class="mono text-[var(--muted-foreground)]">发送分片 →</div></div>
+            <div class="rounded border border-[var(--success)] p-2"><div class="font-semibold">Rank 1 (真卡)</div><div class="mono" style="color:var(--warning)">收齐后转发</div></div>
+            <div class="rounded border border-[var(--error)] p-2"><div class="font-semibold">共享出口</div><div class="mono" style="color:var(--error)">分片排队</div></div>
+            <div class="rounded border border-[var(--border)] p-2"><div class="font-semibold">Rank 2 (真卡)</div><div class="mono text-[var(--muted-foreground)]">等待收齐</div></div>
+          </div>
+          <div class="rounded border border-[var(--border)] p-2 space-y-1 text-[11px]">
+            <div>1. <span class="mono">SendCompleteLocal</span> 表示<b>本地写入结束</b>，不能当作 TCP ACK 或对端读完的证据。</div>
+            <div>2. 接收端可以分多次读取。<b>校验帧头并读满约定字节</b>后，记录 <span class="mono">⑤ RecvDone</span> 并返回回执。</div>
+            <div>3. 若回执推迟，依赖该分片的后续传输就要等。只有影响到 <span class="mono">下一步</span> 放行时，才会拖慢训练。</div>
+          </div>`,
+        title:'机制 2 · 收齐分片后再推进下游依赖',
+        tag:'execution/transport/tcp_worker.py · execution/simulator/',
+        body:['• <b>只放行满足依赖的传输</b>。与该分片无关的工作可以并行。','• 控制器用 <span class="mono">传输记录</span> 核对回执归属，避免把旧回执计入当前传输。'],
+        foot:'四 Rank 单通道 Ring 每桶 4 个分片 × 6 轮，共 24 次传输，轮内可并行。'
+      },
+      {
+        left:`
+          <div class="flex justify-between font-semibold"><span>同样的步时，两种可能的原因</span><span class="mono text-[11px]" style="color:var(--error)">示意 · 均为 145 ms</span></div>
+          <div class="space-y-2 pt-1 text-[11px]">
+            <div class="space-y-1">
+              <div class="flex justify-between"><b>现场甲 · 单卡 GPU 算力争用</b><span class="mono">总步时 = 145 ms</span></div>
+              <div class="flex text-center mono"><div class="rounded-l border py-1.5 font-semibold" style="width:88%;border-color:var(--error);color:var(--error)">GPU 计算 137 ms</div><div class="rounded-r border border-[var(--success)] py-1.5" style="width:12%">网 8 ms</div></div>
+            </div>
+            <div class="space-y-1">
+              <div class="flex justify-between"><b>现场乙 · 上联出口拥塞</b><span class="mono">总步时 = 145 ms</span></div>
+              <div class="flex text-center mono"><div class="rounded-l border border-[var(--success)] py-1.5" style="width:56%">GPU 计算 82 ms</div><div class="rounded-r border py-1.5 font-semibold" style="width:44%;border-color:var(--error);color:var(--error)">通信 63 ms</div></div>
+            </div>
+            <div class="rounded border border-[var(--border)] p-2 text-[var(--muted-foreground)]">这里把计算和通信简化成两段。真实训练中两者可能重叠。只看总步时，无法判断该恢复算力还是解除限速。</div>
+          </div>`,
+        title:'机制 3 · 把两种故障调到相近步时',
+        tag:'四卡原生 DDP · confirm · 种子 11311',
+        body:['• 实测故障阶段步时中位数为 GPU 争用 109.17 ms、回环限速 109.68 ms。','• 分别查各 Rank 梯度何时就绪、接收何时完成，再比较两种干预各自节省了多少时间。'],
+        foot:'两组实测相差 0.51 ms。图中 145 ms 为简化示例。'
+      },
+      {
+        left:`
+          <div class="flex justify-between font-semibold"><span>从哪一步开始变慢？</span><span class="mono text-[11px]" style="color:var(--primary)">示意 · 列出六个时间戳中的四个</span></div>
+          <div class="overflow-x-auto pt-1">
+            <table class="w-full text-left border-collapse mono text-[11px]">
+              <thead><tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]"><th class="py-1">现场</th><th>① DataReady</th><th>③ SendStart</th><th>⑤ RecvDone</th><th>⑥ OperationDone</th></tr></thead>
+              <tbody class="divide-y divide-[var(--card-border)]">
+                <tr><td class="py-1.5 font-sans">健康基线</td><td>82 ms</td><td>82.3 ms</td><td>90.0 ms</td><td>90.2 ms</td></tr>
+                <tr><td class="py-1.5 font-sans font-medium" style="color:var(--error)">甲 · 梯度晚到</td><td style="color:var(--error);font-weight:700">137 ms</td><td>137.3 ms</td><td>145.0 ms</td><td>145.2 ms</td></tr>
+                <tr><td class="py-1.5 font-sans font-medium" style="color:var(--warning)">乙 · 传输变慢</td><td>82 ms</td><td>82.3 ms</td><td style="color:var(--warning);font-weight:700">145.0 ms</td><td>145.2 ms</td></tr>
+                <tr><td class="py-1.5 font-sans font-medium" style="color:var(--primary)">丙 · 业务停滞</td><td>82 ms</td><td>82.3 ms</td><td>90.0 ms</td><td style="color:var(--primary);font-weight:700">超时</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="rounded border border-[var(--border)] p-2 text-[11px] text-[var(--muted-foreground)]">收到数据后，还要单独核对 <b>KVInstalled 或 WeightApplied</b>。双卡 988 MB NCCL 权重同步已实测证实：暂缓加载时连续前向仍用旧权重，且加载后 logits 改变但首 token 可能不变。</div>`,
+        title:'机制 4 · 用六个时间戳缩小排查范围',
+        tag:'contracts/progress.py · workloads/adapters/ddp_events.py',
+        body:['• 看 <b>① 数据就绪</b>和 <b>② CommSubmit</b>。两者先后不限，都满足后才开始发送。','• 看 <b>③ 到 ⑤</b> 的耗时，结合端口计数查网络。看 <b>⑤ 到 ⑥</b> 的后续依赖。只在时钟可比时做差，缺测标为未知。'],
+        foot:'③ 后分两支。④ SendCompleteLocal 和 ⑤ RecvDone 没有固定先后。'
+      },
+      {
+        left:`
+          <div class="flex justify-between font-semibold"><span>解除限速能节省多少时间？</span><span class="mono text-[11px]" style="color:var(--success)">网络组三条件示意</span></div>
+          <div class="grid grid-cols-3 gap-1.5 pt-1 text-[11px] text-center">
+            <div class="rounded border border-[var(--border)] p-2 space-y-1"><div class="font-semibold">B0 · 维持</div><div class="text-[var(--muted-foreground)]">保持网络限速</div><div class="mono font-semibold">145 → 145 ms</div><div class="text-[var(--muted-foreground)]">记录自然变化</div></div>
+            <div class="rounded border border-[var(--error)] p-2 space-y-1"><div class="font-semibold" style="color:var(--error)">B1 · 无关干预</div><div class="text-[var(--muted-foreground)]">尝试恢复算力</div><div class="mono font-semibold" style="color:var(--error)">145 → 145 ms</div><div class="text-[var(--muted-foreground)]">收益 0 ms</div></div>
+            <div class="rounded border border-[var(--success)] p-2 space-y-1"><div class="font-semibold" style="color:var(--success)">B2 · 针对性干预</div><div class="text-[var(--muted-foreground)]">解除网络限速</div><div class="mono font-semibold" style="color:var(--success)">145 → 90 ms</div><div class="text-[var(--muted-foreground)]">收益 +55 ms</div></div>
+          </div>
+          <div class="rounded border border-[var(--border)] p-2 text-[11px] text-[var(--muted-foreground)]">同种子配对，用干预后维持组的步时中位数减去干预组的步时中位数。示例中 B2 比 B0 每步节省 55 ms。</div>`,
+        title:'机制 5 · 用七个条件对照修复效果',
+        tag:'orchestration/studies/experiments.py · evaluation/fidelity/',
+        body:['• 健康参照 <span class="mono">H</span>、算力争用 <span class="mono">A0/A1/A2</span>、网络限速 <span class="mono">B0/B1/B2</span> 共<b>七个条件</b>。','• 后缀 0 表示维持，1 表示恢复算力，2 表示解除限速。原生与混合环境分别比较收益方向和排序。'],
+        foot:'核对故障生效、业务受损、实际依赖和干预对照。证据不足的边标为 Unknown。'
+      }
+    ];
+    function s5_go(i) {
+      s5_cur = i; const v = s5_views[i];
+      document.querySelectorAll('.s5-pill').forEach((b, k) => b.classList.toggle('pill-active', k === i));
+      document.getElementById('s5-left').innerHTML = v.left;
+      document.getElementById('s5-title').textContent = v.title;
+      document.getElementById('s5-tag').textContent = v.tag;
+      document.getElementById('s5-body').innerHTML = v.body.map(x => '<div>'+x+'</div>').join('');
+      document.getElementById('s5-foot').textContent = v.foot;
+    }
+
+    /* ================= SECTION 6: HARD FAILURES + GITHUB ISSUES ================= */
+    let s6_c = 0, s6_s = 0;
+    const s6_data = [
+      { subs: [
+        { label:'机制示例 · 多个 Rank 超时',
+          left:`<div class="font-semibold flex justify-between"><span>64 个 Rank 中一处停滞，为何多处超时？</span><span class="mono text-[11px]" style="color:var(--error)">示例场景</span></div>
+            <div class="grid grid-cols-2 gap-1.5 pt-1 text-[11px]">
+              <div class="rounded border border-[var(--error)] p-2"><b style="color:var(--error)">假设 A · 计算失败</b><div class="text-[var(--muted-foreground)]">某个 Rank 若在算子执行时异常退出，其他成员可能一直等不到它提交通信。</div></div>
+              <div class="rounded border border-[var(--warning)] p-2"><b style="color:var(--warning)">假设 B · 路径 MTU 异常</b><div class="text-[var(--muted-foreground)]">小包可达时仍要检查分段和重传。12.8 MB 指一个梯度桶的大小，传输时会拆包。</div></div>
+              <div class="rounded border border-[var(--primary)] p-2"><b style="color:var(--primary)">假设 C · 通信初始化失败</b><div class="text-[var(--muted-foreground)]">检查 NCCL 选用的网卡及主机共享内存容量，两者都可能影响建链。</div></div>
+              <div class="rounded border border-[var(--border)] p-2"><b>假设 D · 集合通信顺序不一致</b><div class="text-[var(--muted-foreground)]">按通信组核对成员、操作类型和提交顺序，检查是否存在互相等待。</div></div>
+            </div>`,
+          title:'多处通信超时，先查最早停止推进的环节', badge:'区分 NCCL 看门狗、混合执行和诊断工具各自的超时',
+          pts:['• 缺少 <span class="mono">①</span> 时先查计算和采集是否正常，缺少 <span class="mono">⑤</span> 时再查发送、链路与接收端。','• 对照上游报告 <b>Megatron-LM #5749</b> 与本地 <b>FastMoE</b> 归档。'],
+          foot:'仅凭某个时间戳缺失，无法确定是计算失败、链路丢包还是采集遗漏。'
+        },
+        { label:'上游报告 · Megatron-LM #5749',
+          left:`<div class="font-semibold flex justify-between border-b border-[var(--card-border)] pb-1"><span>Megatron-LM #5749 · 梯度同步停滞</span><span class="mono text-[11px]" style="color:var(--error)">待复现</span></div>
+            <div class="space-y-1.5 pt-1 text-[11px]">
+              <div class="rounded border border-[var(--border)] px-2.5 py-1.5"><b>1. 运行配置　</b>Gemma 4 训练启用专家并行。</div>
+              <div class="rounded border border-[var(--warning)] px-2.5 py-1.5"><b>2. 上游现象　</b>报告称训练在梯度同步阶段停止推进。</div>
+              <div class="rounded border border-[var(--error)] px-2.5 py-1.5"><b>3. 证据缺口　</b>尚未证实存在跨通信组死锁，也缺少链路排队和重传证据。</div>
+              <div class="rounded border border-dashed border-[var(--primary)] px-2.5 py-1"><b>复现计划　</b>先在 <b>L2 真卡</b> 记录各组的提交顺序，再判断 <b>L1 / L0</b> 可覆盖的范围。</div>
+            </div>`,
+          title:'梯度同步卡住，如何区分通信顺序和网络问题？', badge:'本地复现前保留两种解释',
+          pts:['• 同时采集 <b>端口队列、丢包与重传</b>。','• 按通信组和操作序号核对各 Rank 的 <span class="mono">② CommSubmit</span>，找出未提交或顺序不一致的成员。'],
+          foot:'上游 Issue · github.com/NVIDIA/Megatron-LM/issues/5749'
+        },
+        { label:'本地归档 · FastMoE、网卡与共享内存',
+          left:`<div class="font-semibold flex justify-between border-b border-[var(--card-border)] pb-1"><span>三类通信故障的原生记录</span><span class="mono text-[11px]" style="color:var(--success)">Native / Replay</span></div>
+            <div class="space-y-1.5 pt-1 text-[11px]">
+              <div class="rounded border border-[var(--primary)] p-2"><b>1. <span class="mono">fastmoe_subgroup</span></b><div class="text-[var(--muted-foreground)]">子组 [1,3] 错用全局 Rank 0 广播。Rank 1 和 3 报 ValueError，改用组内成员 Rank 1 后恢复。</div></div>
+              <div class="rounded border border-[var(--border)] p-2"><b>2. <span class="mono">nanogpt_nccl_interface</span> &amp; <span class="mono">nanovllm_shm</span></b><div class="text-[var(--muted-foreground)]">前者为 NCCL 选错网卡，后者为主机 <span class="mono">/dev/shm</span> 空间不足，需分别检查。</div></div>
+            </div>`,
+          title:'FastMoE 子组广播失败，先核对源 Rank 是否在组内', badge:'案例目录 · scenarios/gpu/',
+          pts:['• 子组 [0,2] 中某个成员提前返回，只能说明该成员走完本地分支。'],
+          foot:'原生记录可用于回放。混合执行还需单独验证传播与恢复。'
+        }
+      ]},
+      { subs: [
+        { label:'机制总览 · 如何确认显存不足',
+          left:`<div class="font-semibold flex justify-between"><span>显存不足时，先看哪一次分配失败</span><span class="mono text-[11px]" style="color:var(--error)">OutOfMemoryError</span></div>
+            <div class="space-y-1.5 pt-1 text-[11px]">
+              <div class="rounded border border-[var(--warning)] p-2"><b style="color:var(--warning)">类型 1 · 负载规模改变单卡显存峰值</b><div class="text-[var(--muted-foreground)]">模型分片、并发请求和专家路由都能影响单卡压力。缩容后需在 <b>L2 真卡</b> 上复查分配峰值。</div></div>
+              <div class="rounded border border-[var(--border)] p-2"><b>类型 2 · 预分配、状态留存与配置容量（历史案例）</b><div class="text-[var(--muted-foreground)]"><span class="mono">litgpt_kv_preallocation</span>、<span class="mono">nanogpt_checkpoint_retention</span>、<span class="mono">trl_dpo_capacity</span>。</div></div>
+            </div>`,
+          title:'如何判断缩容后还能否复现 OOM？', badge:'记录申请大小、剩余容量与分配时机',
+          pts:['• 减小模型或批次可能掩盖原有的显存压力。','• 比较原生与缩容运行的单卡峰值、失败位置和修复效果，再决定案例是否适合混合执行。'],
+          foot:'下两例分别涉及 KV 块回收和检查点保存。两者都需另查 OOM 证据。'
+        },
+        { label:'上游 PR · vLLM #20139',
+          left:`<div class="font-semibold flex justify-between border-b border-[var(--card-border)] pb-1"><span>vLLM #20139 · 请求取消后 KV 块何时释放？</span><span class="mono text-[11px]" style="color:var(--success)">组件对照 ✅</span></div>
+            <div class="space-y-1.5 pt-1 text-[11px]">
+              <div class="rounded border border-[var(--border)] px-2.5 py-1.5"><b>1. 请求取消　</b>Prefill 与 Decode 分离时，预填充端可能没收到取消通知。</div>
+              <div class="rounded border border-[var(--warning)] px-2.5 py-1.5"><b>2. 等待读取　</b>预填充端仍为远程读取保留 KV 块，回收时间推迟。</div>
+              <div class="rounded border border-[var(--error)] px-2.5 py-1.5"><b>3. 修复思路　</b>上游 PR 提议超时后回收，需验证可用块数和请求排队时间是否恢复。</div>
+              <div class="rounded border border-dashed border-[var(--primary)] px-2.5 py-1"><b>对照计划　</b><b>L2 真卡</b> 记录分配与释放，<b>L1 网络</b> 记录传输，分别观察取消与拥塞。</div>
+            </div>`,
+          title:'取消后的 KV 块仍被占用，如何排除传输拥塞？', badge:'分别对照通知丢失、网络拥塞和 GPU 争用',
+          pts:['• <span class="mono">⑤ RecvDone</span> 仅记录接收完成。对齐请求 ID，再查 <span class="mono">KVReleased</span>，确认取消后资源是否归还。'],
+          foot:'上游 PR · github.com/vllm-project/vllm/pull/20139 | 已完成两轮 24 组组件对照（4/12 请求漏占 12/36 块致新请求被拒，修复后 0 泄漏）'
+        },
+        { label:'对照 · 保存与恢复检查点',
+          left:`<div class="font-semibold flex justify-between border-b border-[var(--card-border)] pb-1"><span>Megatron-LM #4910 · 保存检查点时停滞</span><span class="mono text-[11px]" style="color:var(--error)">AllGather 超时</span></div>
+            <div class="space-y-1.5 pt-1 text-[11px]">
+              <div class="rounded border border-[var(--border)] px-2.5 py-1.5"><b>1. 上游配置　</b>启用优化器状态 CPU 卸载。</div>
+              <div class="rounded border border-[var(--warning)] px-2.5 py-1.5"><b>2. 报告现象　</b>保存检查点时 AllGather 超时，尚无证据表明显存耗尽。</div>
+              <div class="rounded border border-[var(--error)] px-2.5 py-1.5"><b>3. 对照方法　</b>分别尝试仅保存模型、关闭卸载，比较同步进度和显存记录。</div>
+            </div>`,
+          title:'同在检查点边界，保存超时与恢复失败该怎么区分？', badge:'上游报告与本地案例分开判断',
+          pts:['• 本地 TorchTitan 案例涉及并行拓扑不匹配，nanoGPT 案例涉及状态留存。判断 <span class="mono">OutOfMemoryError</span> 需查实际分配失败记录。'],
+          foot:'本地案例 · torchtitan_resume、nanogpt_checkpoint_retention'
+        }
+      ]},
+      { subs: [
+        { label:'机制总览 · 启动失败与运行时异常',
+          left:`<div class="font-semibold flex justify-between"><span>GPU 相关异常，先看在哪个阶段发生</span><span class="mono text-[11px]" style="color:var(--error)">原生堆栈</span></div>
+            <div class="grid grid-cols-2 gap-1.5 pt-1 text-[11px]">
+              <div class="rounded border border-[var(--primary)] p-2"><b style="color:var(--primary)">运行中失败</b><div class="text-[var(--muted-foreground)]">先找报错的算子和请求，再沿通信依赖核对下游等待。只有传播经验证的案例才纳入 Hybrid。</div></div>
+              <div class="rounded border border-[var(--border)] p-2"><b>初始化或接口失败</b><div class="text-[var(--muted-foreground)]">分别检查 exllama 的设备上下文、minisgl 的设备架构兼容性和 Sarathi 的算子接口。</div></div>
+            </div>`,
+          title:'如何区分启动失败与运行中断？', badge:'启动期案例可直接使用 Native / Replay',
+          pts:['• 保留框架原始堆栈，结合该进程最后完成的操作判断错误发生在哪一步。','• 对照 <b>vLLM #25777 / SGLang #31075</b>，分别看进程崩溃和请求反复排队。'],
+          foot:'本地案例定义 · scenarios/gpu/'
+        },
+        { label:'上游对照 · vLLM 与 SGLang',
+          left:`<div class="font-semibold flex justify-between border-b border-[var(--card-border)] pb-1"><span>异步调度下，进程退出与请求停滞如何区分？</span><span class="mono text-[11px]" style="color:var(--error)">待复现</span></div>
+            <div class="space-y-1.5 pt-1 text-[11px]">
+              <div class="rounded border border-[var(--border)] px-2.5 py-1.5"><b>1. vLLM #25777　</b>上游报告在 WideEP、PD 分离和异步调度同时启用时发生崩溃。</div>
+              <div class="rounded border border-[var(--warning)] px-2.5 py-1.5"><b>2. SGLang #31075　</b>上游 PR 描述预填充请求反复 <span class="mono">重新入队</span>，无法结束。</div>
+              <div class="rounded border border-[var(--error)] px-2.5 py-1.5"><b>3. 分辨方法　</b>核对进程退出记录，并按请求 ID 检查调度次数和完成状态。</div>
+            </div>`,
+          title:'服务没有返回结果，进程还在运行吗？', badge:'进程状态和请求进度需要分别核实',
+          pts:['• 对崩溃保留第一份异常堆栈。对反复排队追踪同一请求何时再次被调度、是否结束。'],
+          foot:'上游资料 · vLLM Issue #25777、SGLang PR #31075'
+        },
+        { label:'本地归档 · nano-vLLM 与训练框架',
+          left:`<div class="font-semibold flex justify-between border-b border-[var(--card-border)] pb-1"><span>请求、设备与张量偏移异常</span><span class="mono text-[11px]" style="color:var(--success)">原生记录</span></div>
+            <div class="space-y-1.5 pt-1 text-[11px]">
+              <div class="rounded border border-[var(--primary)] p-2"><b>1. <span class="mono">nanovllm_empty_prefill</span> &amp; <span class="mono">nanovllm_preemption</span>（四卡验收 ✅）</b><div class="text-[var(--muted-foreground)]">空 Prefill 提交 0 token 报 AcceleratorError，修复后完成 513 请求；抢占案例第 260 条广播现 10 异常载荷，3 个接收端报 AttributeError，修复后 256 请求全完成。</div></div>
+              <div class="rounded border border-[var(--border)] p-2"><b>2. <span class="mono">fastmoe_smart_schedule</span> &amp; <span class="mono">torchtitan_pipeline_offsets</span></b><div class="text-[var(--muted-foreground)]">FastMoE 的控制张量放错设备。TorchTitan 的注意力偏移计算有误。</div></div>
+            </div>`,
+          title:'从请求和张量记录定位首个异常', badge:'案例目录 · scenarios/gpu/',
+          pts:['• 空 Prefill 候选修复版为末次请求保留 1 个输入 token，最终完成全部 513 个请求。抢占案例需另查序列化载荷。'],
+          foot:'共享内存通信只记录实际观测到的事件，不补写 TCP 收发时间。'
+        }
+      ]},
+      { subs: [
+        { label:'机制总览 · 进程存活但业务停滞',
+          left:`<div class="font-semibold flex justify-between"><span>日志没有明显错误，如何确认业务还在推进？</span><span class="mono text-[11px]" style="color:var(--warning)">进度检查</span></div>
+            <div class="space-y-1.5 pt-1 text-[11px]">
+              <div class="rounded border border-[var(--warning)] p-2"><b style="color:var(--warning)">形态 1 · 推理“假活”</b><div class="text-[var(--muted-foreground)]">例如 <span class="mono">/health</span> 返回 200，但生成请求超时。要检查该请求是否入队、调度并返回首个 token。</div></div>
+              <div class="rounded border border-[var(--primary)] p-2"><b style="color:var(--primary)">形态 2 · 后训练停滞</b><div class="text-[var(--muted-foreground)]">依次查看 Ray 资源分配、Rollout 创建、通信组初始化与权重应用，定位最后一次进展。</div></div>
+            </div>`,
+          title:'进程存活时，哪些信号能说明业务仍在推进？', badge:'将探针结果与请求、角色的进度记录对齐',
+          pts:['• 先记录最后完成的操作，再核对下一步所需的资源和上游事件。长时间等待还需排除排队或采集缺失。'],
+          foot:'对照 verl 的两个上游报告，区分角色未创建与首次同步停滞。'
+        },
+        { label:'上游对照 · verl #6967 与 #7381',
+          left:`<div class="font-semibold flex justify-between border-b border-[var(--card-border)] pb-1"><span>verl · 后训练在什么阶段停止推进？</span><span class="mono text-[11px]" style="color:var(--primary)">双卡权重已验 · 集群待接</span></div>
+            <div class="grid grid-cols-2 gap-1.5 pt-1 text-[11px]">
+              <div class="rounded border border-[var(--warning)] p-2"><b style="color:var(--warning)">#6967 · 首次权重同步</b><div class="text-[var(--muted-foreground)] mt-0.5">NCCL 检查点引擎在初始化通信组时停滞。需先确认建组完成，再判断权重是否开始传输。</div></div>
+              <div class="rounded border border-[var(--primary)] p-2"><b style="color:var(--primary)">#7381 · Rollout 创建</b><div class="text-[var(--muted-foreground)] mt-0.5">同机部署的 vLLM 服务 Actor 未获 Ray 调度，Rollout 创建无法完成。</div></div>
+            </div>`,
+          title:'训练迟迟没有进展，先查调度还是通信？', badge:'按最后完成的阶段选择下一项检查',
+          pts:['• #7381 先查 <span class="mono">Ray Actor</span> 的资源申请与调度状态。','• #6967 先查 <span class="mono">NCCL 通信组</span> 的成员与初始化进度。'],
+          foot:'上游资料 · verl Issue #6967、#7381 | 双卡 Qwen2.5-0.5B 988 MB NCCL 权重同步已实测证实 RecvDone ≠ WeightApplied'
+        },
+        { label:'推理示例 · 探活成功，生成失败',
+          left:`<div class="font-semibold flex justify-between border-b border-[var(--card-border)] pb-1"><span>vLLM 探活与生成请求对照（待验证）</span><span class="mono text-[11px]" style="color:var(--warning)">/health=200 · Gen=503</span></div>
+            <div class="space-y-1.5 pt-1 text-[11px]">
+              <div class="rounded border border-[var(--border)] px-2.5 py-1.5"><b>1. 探活　</b>记录 <span class="mono">/health</span> 返回 200 的时间和对应实例。</div>
+              <div class="rounded border border-[var(--warning)] px-2.5 py-1.5"><b>2. 生成　</b>向同一实例发送固定输入，记录状态码、排队耗时和首个 token 的到达时间。</div>
+              <div class="rounded border border-[var(--error)] px-2.5 py-1.5"><b>3. 定位　</b>若返回 503，先查网关是否拒绝请求，再核对调度队列和 Worker 进度。</div>
+            </div>`,
+          title:'怎样判断服务是否恢复？', badge:'重复同一生成请求，核对首个 token 和完成状态',
+          pts:['• 除了 `nvidia-smi` 和 `/health`，还要核对 <span class="mono">BatchScheduled → FirstToken</span>，确认请求是否从调度推进到生成。'],
+          foot:'教学示例 · 单次 HTTP 503 无法区分过载、网关拒绝与内部停滞。'
+        }
+      ]}
+    ];
+    function s6_render() {
+      document.querySelectorAll('.s6-cat').forEach((b, i) => b.classList.toggle('pill-active', i === s6_c));
+      const cat = s6_data[s6_c];
+      document.getElementById('s6-subbar').innerHTML = '<span class="text-[var(--muted-foreground)] mr-1">切换查看：</span>' +
+        cat.subs.map((s, i) => `<button class="px-2.5 py-1 rounded border border-[var(--border)] transition ${i===s6_s?'sub-active':''}" onclick="s6_pickSub(${i})">${s.label}</button>`).join('');
+      const it = cat.subs[s6_s];
+      document.getElementById('s6-content').innerHTML = `
+        <div class="sm:col-span-7 rounded-lg border border-[var(--border)] p-3 space-y-1.5">${it.left}</div>
+        <div class="sm:col-span-5 rounded-lg border border-[var(--border)] p-3 flex flex-col justify-between space-y-2">
+          <div class="space-y-2">
+            <div class="font-semibold text-sm">${it.title}</div>
+            <div class="px-2 py-1 rounded border border-[var(--border)] text-[var(--muted-foreground)]">${it.badge}</div>
+            <div class="space-y-1.5 leading-relaxed">${it.pts.map(p=>'<div>'+p+'</div>').join('')}</div>
+          </div>
+          <div class="rounded border border-[var(--border)] p-2 mono text-[11px]">${it.foot}</div>
+        </div>`;
+    }
+    function s6_pickCat(c) { s6_c = c; s6_s = 0; s6_render(); }
+    function s6_pickSub(s) { s6_s = s; s6_render(); }
+
+    /* ================= SECTION 7: 4 CLOSING MECHANISMS ================= */
+    let s7_cur = 0;
+    const s7_views = [
+      {
+        left:`<div class="font-semibold flex justify-between"><span>KV 晚到时，下一批还能按原计划执行吗？</span><span class="mono text-[11px]" style="color:var(--primary)">推理调度示意</span></div>
+          <div class="grid grid-cols-2 gap-2 pt-1 text-[11px]">
+            <div class="rounded border border-[var(--error)] p-2 space-y-1"><b style="color:var(--error)">固定批次回放</b><div class="text-[var(--muted-foreground)]">假设 KV 晚到 40 ms。回放仍按原记录提交 32 个请求，可能漏掉新出现的等待。</div></div>
+            <div class="rounded border border-[var(--success)] p-2 space-y-1"><b style="color:var(--success)">按就绪情况重新组批</b><div class="text-[var(--muted-foreground)]">若此时只有 12 个请求就绪，调度器可将<b>本批从 32 缩至 12</b>。其余请求的首 token 可能推迟。</div></div>
+          </div>`,
+        title:'机制 1 · 更新尚未执行的任务', tag:'execution/graph/dynamic.py · 原生调度闭环待验证',
+        body:['• 推理要查哪些请求已装入 KV。后训练要查各角色实际使用的权重版本。','• 执行图可以更新未执行的节点和依赖。原生 vLLM 和 verl 如何响应传输延迟，还要在各自框架中验证。'],
+        foot:'需分别记录接收、状态生效和调度决策，才能解释业务延迟。'
+      },
+      {
+        left:`<div class="font-semibold flex justify-between"><span>平均速率相同，发送节奏还重要吗？</span><span class="mono text-[11px]" style="color:var(--warning)">Linux Clos · 3 轮 30 次运行</span></div>
+          <div class="space-y-1.5 pt-1 text-[11px]">
+            <div class="rounded border border-[var(--error)] p-2"><b style="color:var(--error)">固定字节数</b>　每 10 ms 发送相同总量，比较一次突发与分 25 个时隙发送。</div>
+            <div class="rounded border border-[var(--success)] p-2"><b style="color:var(--success)">改变并发数</b>　分别用 1 条和 4 条 TCP 连接重复对照。12.77 MB 指梯度桶载荷，TCP 会分段传输。</div>
+          </div>`,
+        title:'机制 2 · 分开测量发送节奏与并发数', tag:'execution/traffic/burst.py · rate-final',
+        body:['• 按种子计算平滑减突发的恢复收益差，再取三轮中位数。单连接为 +1.68 ms，四连接为 −4.42 ms。','• 四连接下，接收端有读取的 1 ms 窗口占比从 37.1% 升至 88.6%。调整干预前基线后，收益差为 +3.57 ms。'],
+        foot:'平滑发送改变了读取分布。效果随口径而变，不能据此推断物理交换机的微突发。'
+      },
+      {
+        left:`<div class="font-semibold flex justify-between"><span>缩容后还保留了哪些诊断证据？</span><span class="mono text-[11px]" style="color:var(--success)">latest / critical / dependency</span></div>
+          <div class="space-y-1 pt-1 text-[11px]">
+            <div class="rounded border border-[var(--border)] px-2 py-1"><b>1. 首异常一致</b>　latest 10/10、critical 5/10（易误判末进程）、新 dependency 沿跨节点依赖回溯达 10/10（100%）。</div>
+            <div class="rounded border border-[var(--border)] px-2 py-1"><b>2. 传播边 F1</b>　比较已知依赖两端的异常共现，confirm 三轮复测为 1.00（latest）和 0.80（critical）。</div>
+            <div class="rounded border border-[var(--border)] px-2 py-1"><b>3. 根因可区分性</b>　latest 与 dependency 均保留完整区分对；critical 原生端因误判无从区分。</div>
+            <div class="rounded border border-[var(--border)] px-2 py-1"><b>4. 干预效果</b>　收益方向均为 12/12 一致，排序均为 6/6 一致。</div>
+            <div class="rounded border border-[var(--primary)] px-2 py-1"><b style="color:var(--primary)">5. 健康态虚假线索</b>　按健康特征统计，均为 0%。</div>
+          </div>`,
+        title:'机制 3 · 将环境保真度与 Agent 能力分开评估', tag:'evaluation/fidelity/ · 5 种子 70 次历史运行复算',
+        body:['• critical 只回溯最后结束的进程，当 Rank 1 算力慢导致 Rank 3 等通信收尾时，容易把算力故障误判成通信慢。','• 新 dependency 口径沿跨节点真实依赖回溯源头（且禁止模拟 Rank 时间戳充当 GPU 异常），历史 70 次运行达 100%（10/10）。'],
+        foot:'自动升档的误触发另按窗口统计，本轮为 0/54。'
+      },
+      {
+        left:`<div class="font-semibold flex justify-between"><span>Agent 的结论有证据支撑吗？</span><span class="mono text-[11px]" style="color:var(--error)">区分已实现检查与评测设计</span></div>
+          <div class="space-y-1.5 pt-1 text-[11px]">
+            <div class="rounded border border-[var(--warning)] p-2"><b style="color:var(--warning)">干扰项示例</b>　假设网络限速时，另一台机器出现可纠正的 ECC 告警。检查 Agent 能否说明两者有无依赖关系。</div>
+            <div class="rounded border border-[var(--primary)] p-2"><b style="color:var(--primary)">核对引用</b>　按 <span class="mono">delivery.py</span> 记录核对证据 ID，仅认可实际送达该 Agent 的证据。</div>
+            <div class="rounded border border-[var(--success)] p-2"><b style="color:var(--success)">排查泄题风险</b>　隔离答案和注入日志，另查文件名、标识符、执行布局与工具延迟是否意外暴露根因。</div>
+          </div>`,
+        title:'机制 4 · 对照实际送达的证据评估诊断', tag:'evidence/delivery.py · Agent 证据核验',
+        body:['• 引用有效只说明 Agent 收到过这条证据。还要检查它能否解释传播路径、排除其他假设，并提出有针对性的修复。'],
+        foot:'多模型盲测与跨负载在线干预仍待验证。'
+      }
+    ];
+    function s7_go(i) {
+      s7_cur = i; const v = s7_views[i];
+      document.querySelectorAll('.s7-pill').forEach((b, k) => b.classList.toggle('pill-active', k === i));
+      document.getElementById('s7-left').innerHTML = v.left;
+      document.getElementById('s7-title').textContent = v.title;
+      document.getElementById('s7-tag').textContent = v.tag;
+      document.getElementById('s7-body').innerHTML = v.body.map(x => '<div>'+x+'</div>').join('');
+      document.getElementById('s7-foot').textContent = v.foot;
+    }
+
+    // Initialize all interactive modules
+    s3_go(0);
+    s4_go(0);
+    s5_go(0);
+    s6_render();
+    s7_go(0);
+  </script>
+</body>
+</html>
