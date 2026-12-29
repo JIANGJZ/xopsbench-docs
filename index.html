@@ -41,30 +41,21 @@
   <main class="max-w-3xl w-full space-y-6">
     <div class="space-y-2">
       <div class="inline-flex items-center px-2.5 py-0.5 rounded-full border border-[var(--primary)] text-xs font-medium" style="color:var(--primary)">
-        XOpsBench · 离线 / 在线通用演示页
+        XOpsBench
       </div>
       <h1 class="text-2xl sm:text-3xl font-bold tracking-tight">XOpsBench 技术与架构文档</h1>
-      <p class="text-sm text-[var(--muted-foreground)] leading-relaxed">
-        两份文档均已打包为无外部网络依赖的静态页面，可直接用于组会汇报、浏览器离线查看或飞书网页内嵌。
-      </p>
     </div>
 
     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
       <a href="./XOpsBench_Technical_Overview.html" class="block rounded-xl bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)] p-5 space-y-2 transition">
-        <div class="flex items-center justify-between">
-          <span class="font-bold text-base" style="color:var(--primary)">1. 技术全景与实测结论</span>
-          <span class="text-xs px-2 py-0.5 rounded border border-[var(--border)] text-[var(--muted-foreground)]">推荐汇报</span>
-        </div>
+        <div class="font-bold text-base" style="color:var(--primary)">1. 技术全景与实测结论</div>
         <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
           包含与 CrystalLLM / MiniMax MGraph 的定位对比、动态图、选择器 4 策略对比、Linux Clos 联调、4 类证据体系、Agent 评分机制以及 8 卡 vs 2 卡实测结论。
         </p>
       </a>
 
       <a href="./XOpsBench_Architecture_Guide.html" class="block rounded-xl bg-[var(--card)] border border-[var(--border)] hover:border-[var(--success)] p-5 space-y-2 transition">
-        <div class="flex items-center justify-between">
-          <span class="font-bold text-base" style="color:var(--success)">2. 交互式架构与机制沙盘</span>
-          <span class="text-xs px-2 py-0.5 rounded border border-[var(--border)] text-[var(--muted-foreground)]">交互图解</span>
-        </div>
+        <div class="font-bold text-base" style="color:var(--success)">2. 交互式架构与机制沙盘</div>
         <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
           包含四层架构、单机 Clos 拓扑、64 Rank 传播 6 步演示、6 步选择分配沙盘、运行时五大机制、故障案例谱系与 M1–M5 研发路线。
         </p>
